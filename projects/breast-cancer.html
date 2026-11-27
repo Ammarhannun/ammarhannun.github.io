@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breast Cancer Ultrasound Analysis · Ammar Hannun</title>
+  <meta name="description" content="Upload a breast ultrasound and get a benign, malignant or normal prediction with the tumour outlined, computed in your browser so the image never leaves your device.">
+  <meta property="og:title" content="Breast Cancer Ultrasound Analysis · Ammar Hannun">
+  <meta property="og:description" content="Upload a breast ultrasound and get a benign, malignant or normal prediction with the tumour outlined, computed in your browser so the image never leaves your device.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="../">Ammar Hannun</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#experience">Experience</a>
+      <a class="hide-sm" href="../#about">About</a>
+      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../#projects">← All projects</a>
+  <article>
+    <header class="p-head">
+      <div class="tags"><span class="tag tag-live">Live</span><span class="date">Jun 2025 – Nov 2026</span></div>
+      <h1>Breast Cancer Ultrasound Analysis</h1>
+      <p class="p-lead">Upload a breast ultrasound and get a benign, malignant or normal prediction with the tumour outlined, computed in your browser so the image never leaves your device.</p>
+      <div class="btns"><a class="btn btn-primary" href="https://huggingface.co/spaces/AmmarHannun/breast-ultrasound-analyser" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn" href="https://github.com/Ammarhannun/breast-cancer-classification-segmentation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></div>
+    </header>
+    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
+    <div class="stats"><div class="stat"><div class="stat-value">84.6%</div><div class="stat-label">test accuracy</div></div><div class="stat"><div class="stat-value">81%</div><div class="stat-label">of cancers caught (malignant recall)</div></div><div class="stat"><div class="stat-value">0.67</div><div class="stat-label">IoU on tumour outlines</div></div></div>
+    <div class="prose">
+<h2>What it does</h2>
+<p>Two models work together: one sorts the scan into benign, malignant or normal, and the other draws the tumour's outline so you can see what the prediction is based on.</p>
+
+<h2>How</h2>
+<ul>
+  <li><strong>Classifier:</strong> ResNet-50 fine-tuned from ImageNet weights.</li>
+  <li><strong>Segmentation:</strong> U-Net with a ResNet-34 encoder.</li>
+  <li><strong>Training:</strong> augmentation with Albumentations, dropout, early stopping and learning-rate scheduling, which matter a lot on a small medical dataset.</li>
+</ul>
+
+<h2>Making it live</h2>
+<p>Free hosting stopped supporting this kind of Python app, so I exported both models to <strong>ONNX</strong> and run them in the browser with onnxruntime-web. Nothing is uploaded to a server, which is the right default for medical images anyway.</p>
+
+<h2>What I learned</h2>
+<ul>
+  <li>Transfer learning is what makes a small medical dataset workable.</li>
+  <li>For cancer, recall matters more than accuracy: missing a malignant case is far worse than a false alarm.</li>
+  <li>Always check the labels. I found the original notebook's confusion matrix had its classes mislabelled, and fixed it in the rebuild.</li>
+</ul>
+      <h2>Tech stack</h2>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">torchvision</span><span class="chip">Albumentations</span><span class="chip">ResNet-50</span><span class="chip">U-Net</span><span class="chip">ONNX</span><span class="chip">onnxruntime-web</span><span class="chip">Hugging Face</span></div>
+    </div>
+  </article>
+  <nav class="p-next" aria-label="More projects">
+    <a href="sheetchat.html"><span class="label">← Previous</span>SheetChat</a>
+    <a href="ml-benchmarking.html" style="text-align:right"><span class="label">Next →</span>ML Benchmarking: xRFM vs XGBoost vs Random Forest</a>
+  </nav>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Ammar Hannun · Sydney</span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

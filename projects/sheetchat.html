@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SheetChat · Ammar Hannun</title>
+  <meta name="description" content="Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.">
+  <meta property="og:title" content="SheetChat · Ammar Hannun">
+  <meta property="og:description" content="Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="../">Ammar Hannun</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#experience">Experience</a>
+      <a class="hide-sm" href="../#about">About</a>
+      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../#projects">← All projects</a>
+  <article>
+    <header class="p-head">
+      <div class="tags"><span class="date">Sep 2026 – now</span></div>
+      <h1>SheetChat</h1>
+      <p class="p-lead">Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.</p>
+      
+    </header>
+    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
+    <div class="stats"><div class="stat"><div class="stat-value">0</div><div class="stat-label">rows sent to the cloud</div></div><div class="stat"><div class="stat-value">Plan → check → run</div><div class="stat-label">the AI never touches the numbers</div></div></div>
+    <div class="prose">
+<h2>The problem</h2>
+<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li>You ask a question, like "what's the average price by region?"</li>
+  <li>The AI proposes a <strong>plan</strong>, not an answer.</li>
+  <li>SheetChat checks the plan: do those columns exist, and is the operation allowed?</li>
+  <li>You review it and confirm.</li>
+  <li>Fixed pandas code runs the calculation, and the run is saved so it can be replayed.</li>
+</ol>
+<p class="callout">The AI never touches the numbers directly, so it can't make them up.</p>
+
+<h2>My part</h2>
+<p>I worked on the React interface (Simple and Advanced modes, follow-up questions, saved runs, charts and downloadable results, all designed for people who are new to data) and helped build the LLM planner and the validation that checks every plan before it runs.</p>
+
+<h2>Private by design</h2>
+<p>It runs a small local model (Qwen 2.5 3B through Ollama), so your data never leaves your computer.</p>
+
+<h2>What I learned</h2>
+<p>How to make LLM output dependable by giving the model a narrow job and checking its work, and how much interface design matters for people who have never used a data tool.</p>
+      <h2>Tech stack</h2>
+      <div class="chips"><span class="chip">React</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Pydantic</span><span class="chip">Ollama</span><span class="chip">Qwen 2.5</span></div>
+    </div>
+  </article>
+  <nav class="p-next" aria-label="More projects">
+    <a href="galumali.html"><span class="label">← Previous</span>Galuma-li Community Hub</a>
+    <a href="breast-cancer.html" style="text-align:right"><span class="label">Next →</span>Breast Cancer Ultrasound Analysis</a>
+  </nav>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Ammar Hannun · Sydney</span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

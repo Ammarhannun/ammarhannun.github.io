@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finio · Ammar Hannun</title>
+  <meta name="description" content="Upload a bank statement and get a clear picture of your money, with an AI coach that answers questions using your real numbers.">
+  <meta property="og:title" content="Finio · Ammar Hannun">
+  <meta property="og:description" content="Upload a bank statement and get a clear picture of your money, with an AI coach that answers questions using your real numbers.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="../">Ammar Hannun</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#experience">Experience</a>
+      <a class="hide-sm" href="../#about">About</a>
+      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../#projects">← All projects</a>
+  <article>
+    <header class="p-head">
+      <div class="tags"><span class="tag tag-live">Live</span><span class="date">May 2026 – now</span></div>
+      <h1>Finio</h1>
+      <p class="p-lead">Upload a bank statement and get a clear picture of your money, with an AI coach that answers questions using your real numbers.</p>
+      <div class="btns"><a class="btn btn-primary" href="https://joinfinio.com" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn" href="https://github.com/Ammarhannun/Finio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></div>
+    </header>
+    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
+    <div class="stats"><div class="stat"><div class="stat-value">86.7%</div><div class="stat-label">accuracy on held-out merchants</div></div><div class="stat"><div class="stat-value">100%</div><div class="stat-label">retrieval hit rate</div></div><div class="stat"><div class="stat-value">145</div><div class="stat-label">offline regression checks</div></div></div>
+    <div class="prose">
+<h2>What it does</h2>
+<ul>
+  <li><strong>Reads real bank statements</strong> (CSV or PDF) and cleans messy merchant names, e.g. <code>ENGIE ENERGY AU</code> → <code>ENGIE</code>. Transfers and refunds are handled separately so totals stay honest.</li>
+  <li><strong>An LLM categorises spending.</strong> When it isn't confident, it asks you a few quick questions instead of guessing, and your answers become training examples for the next upload.</li>
+  <li><strong>Finds recurring bills and unusual charges</strong> statistically, and forecasts next month's spending.</li>
+  <li><strong>An AI coach on every page</strong> uses tool-calling to compute on your actual transactions, retrieval (RAG) over a finance knowledge base for concept questions, and can propose fixes you apply in one click.</li>
+</ul>
+
+<h2>How it started: v1, built with Cursor</h2>
+<p>The first version was a classic ML project. I used Cursor to scaffold a FastAPI backend and a plain HTML frontend, then built out the models:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>What I built in v1</th><th>What I learned</th></tr></thead>
+  <tbody>
+    <tr><td>Naive Bayes classifier on messy merchant names (<code>UBER* EATS AU 12345</code>)</td><td>Text preprocessing, TF-IDF features, training a scikit-learn classifier</td></tr>
+    <tr><td>DBSCAN clustering to find recurring bills</td><td>Unsupervised learning and picking features for clustering</td></tr>
+    <tr><td>Linear regression to forecast savings goals</td><td>Time-series basics, turning a model output into a yes/no answer</td></tr>
+    <tr><td>FastAPI endpoints and Supabase login</td><td>REST API design, auth and a real Postgres database</td></tr>
+    <tr><td>AI coach given a spending summary as context</td><td>Prompt engineering, and rule-based fallbacks with no API key</td></tr>
+    <tr><td>Cursor as a pair programmer</td><td>Going from plan to working code fast, and learning to read and question AI-written code</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What v1 taught me</h2>
+<p>Testing it on my own bank statement showed the gaps:</p>
+<ul>
+  <li><strong>65% of spending landed in "Other".</strong> The model wasn't the problem, the data was. Cleaning merchant names and adding a rules layer first took it to <strong>0%</strong>.</li>
+  <li><strong>DBSCAN flagged 71 "bills".</strong> A simple statistical check (repeats regularly, similar amount) brought it down to the <strong>6 real ones</strong>.</li>
+  <li><strong>The coach sometimes made up numbers.</strong> Moving to tool-calling, so it computes on real transactions, fixed that.</li>
+</ul>
+<p class="callout">A simple model with clean data and good tests beats a fancy model on messy data.</p>
+
+<h2>Built to be reliable</h2>
+<p>Per-user database access rules and atomic writes, so one person can never see another's data and a failed upload never leaves half a statement behind. The coach's tool arguments are validated and its tool rounds are bounded. A 145-check offline regression suite and an AI evaluation harness (categoriser accuracy, retrieval hit-rate, and an LLM judge for the coach, including prompt-injection probes) run in GitHub Actions, so a change that makes the AI worse fails instead of shipping.</p>
+      <h2>Tech stack</h2>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">OpenAI</span><span class="chip">Tool calling</span><span class="chip">RAG</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+    </div>
+  </article>
+  <nav class="p-next" aria-label="More projects">
+    <a href="mimic.html"><span class="label">← Previous</span>Mimic</a>
+    <a href="galumali.html" style="text-align:right"><span class="label">Next →</span>Galuma-li Community Hub</a>
+  </nav>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Ammar Hannun · Sydney</span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

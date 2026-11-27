@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galuma-li Community Hub · Ammar Hannun</title>
+  <meta name="description" content="A mobile app that lets staff at a community organisation in regional NSW record each program session, even with no internet connection.">
+  <meta property="og:title" content="Galuma-li Community Hub · Ammar Hannun">
+  <meta property="og:description" content="A mobile app that lets staff at a community organisation in regional NSW record each program session, even with no internet connection.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="../">Ammar Hannun</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#experience">Experience</a>
+      <a class="hide-sm" href="../#about">About</a>
+      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../#projects">← All projects</a>
+  <article>
+    <header class="p-head">
+      <div class="tags"><span class="tag">Client project</span><span class="tag">Scrum Master</span><span class="date">Oct 2026 – now</span></div>
+      <h1>Galuma-li Community Hub</h1>
+      <p class="p-lead">A mobile app that lets staff at a community organisation in regional NSW record each program session, even with no internet connection.</p>
+      
+    </header>
+    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
+    <div class="stats"><div class="stat"><div class="stat-value">7 of 8</div><div class="stat-label">client requests delivered in sprint 2</div></div><div class="stat"><div class="stat-value">Offline</div><div class="stat-label">records save on the phone and sync later</div></div><div class="stat"><div class="stat-value">199</div><div class="stat-label">automated tests (backend + frontend)</div></div></div>
+    <div class="prose">
+<h2>The problem</h2>
+<p>Staff run community programs in places where the internet is unreliable or missing. They needed a simple way to record each session on a phone, without losing anything when the connection drops, and without paperwork piling up to be typed in later.</p>
+
+<h2>What I built</h2>
+<ul>
+  <li><strong>Login and permissions:</strong> JWT sign-in, bcrypt password hashing, and server-side access checks so staff and admins only see and change what they should.</li>
+  <li><strong>Offline mode:</strong> records are saved to the phone (IndexedDB), the app shell is cached by a service worker, and everything syncs automatically when the connection comes back, with a clear status so staff know what's still pending.</li>
+  <li><strong>No duplicates:</strong> each record gets its ID on the phone, so if the network drops halfway through sending, retrying can never create a second copy.</li>
+</ul>
+
+<h2>Running the team</h2>
+<p>As Scrum Master I ran the sprints in Jira and the merge requests in GitLab, and turned the client's feedback after each demo into the next sprint's work. We delivered 7 of the client's 8 requests in the second sprint.</p>
+
+<h2>What I learned</h2>
+<ul>
+  <li>Designing for bad internet first changes everything: IDs, conflict handling, and how you tell the user what's happening.</li>
+  <li>A real client's priorities are rarely the ones you guess. Short demo-and-feedback loops beat long specs.</li>
+  <li>Keeping a team moving is its own skill: clear tickets, small merge requests, and fast reviews.</li>
+</ul>
+      <h2>Tech stack</h2>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">IndexedDB</span><span class="chip">Service Workers</span><span class="chip">JWT</span></div>
+    </div>
+  </article>
+  <nav class="p-next" aria-label="More projects">
+    <a href="finio.html"><span class="label">← Previous</span>Finio</a>
+    <a href="sheetchat.html" style="text-align:right"><span class="label">Next →</span>SheetChat</a>
+  </nav>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Ammar Hannun · Sydney</span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
