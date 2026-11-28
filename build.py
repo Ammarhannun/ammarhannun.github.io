@@ -36,7 +36,8 @@ PROJECTS = [
                  "coach that answers questions using your real numbers."),
         "links": [("Try it live", "https://joinfinio.com", True),
                   ("GitHub", "https://github.com/Ammarhannun/Finio", False)],
-        "video": None,
+        "video": "assets/videos/finio.mp4",
+        "poster": "assets/videos/finio-poster.jpg",
         "stats": [("86.7%", "accuracy on held-out merchants"),
                   ("100%", "retrieval hit rate"),
                   ("145", "offline regression checks")],
@@ -129,12 +130,14 @@ PROJECTS = [
         "lead": ("Ask a question about a CSV in plain English and get a checked, reproducible answer, "
                  "with the AI running entirely on your own computer."),
         "links": [],
-        "video": None,
-        "stats": [("0", "rows sent to the cloud"),
-                  ("Plan → check → run", "the AI never touches the numbers")],
+        "video": "assets/videos/sheetchat.mp4",
+        "poster": "assets/videos/sheetchat-poster.jpg",
+        "stats": [("0", "wrong plans from the local AI on 16 test questions"),
+                  ("~4.1 s", "median reply, running on a laptop"),
+                  ("0", "rows of your data sent to the cloud")],
         "body": """
 <h2>The problem</h2>
-<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up.</p>
+<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up. And for many teams cloud AI isn't even an option: 27% of organisations have banned generative AI at some point over privacy risks (Cisco, 2024).</p>
 
 <h2>How it works</h2>
 <ol>
@@ -151,6 +154,9 @@ PROJECTS = [
 
 <h2>Private by design</h2>
 <p>It runs a small local model (Qwen 2.5 3B through Ollama), so your data never leaves your computer.</p>
+
+<h2>Does it work?</h2>
+<p>We tested it on 16 questions written in advance (8 direct, 8 follow-ups) against a rules-based baseline. The rules got 10 right and <strong>6 wrong</strong>. The local AI got 9 right, asked for clarification on the rest, and made <strong>zero wrong plans</strong>. For a tool people trust with their numbers, "I'm not sure" beats a confident wrong answer.</p>
 
 <h2>What I learned</h2>
 <p>How to make LLM output dependable by giving the model a narrow job and checking its work, and how much interface design matters for people who have never used a data tool.</p>
@@ -433,8 +439,8 @@ def card(p):
         </div>
       </a>"""
     yt = youtube_id(p)
-    if p.get("thumb"):
-        media = f'<img src="{p["thumb"]}" alt="" loading="lazy">'
+    if p.get("thumb") or p.get("poster"):
+        media = f'<img src="{p.get("thumb") or p["poster"]}" alt="" loading="lazy">'
     elif yt:
         media = f'<img src="https://img.youtube.com/vi/{yt}/hqdefault.jpg" alt="" loading="lazy">'
     else:
@@ -543,8 +549,9 @@ def media_block(p):
                 f'title="{escape(p["title"])} demo video" loading="lazy" allowfullscreen '
                 f'allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
-        return (f'<div class="media"><video src="../{p["video"]}" controls muted playsinline '
-                f'preload="metadata"></video></div>')
+        poster = f' poster="../{p["poster"]}"' if p.get("poster") else ""
+        return (f'<div class="media"><video src="../{p["video"]}"{poster} controls playsinline '
+                f'preload="none" aria-label="{escape(p["title"])} demo video"></video></div>')
     if p.get("image"):
         src, alt = p["image"]
         return f'<div class="media media-img"><img src="../{src}" alt="{escape(alt)}"></div>'

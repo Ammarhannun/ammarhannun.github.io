@@ -36,11 +36,11 @@
       <p class="p-lead">Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.</p>
       
     </header>
-    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
-    <div class="stats"><div class="stat"><div class="stat-value">0</div><div class="stat-label">rows sent to the cloud</div></div><div class="stat"><div class="stat-value">Plan → check → run</div><div class="stat-label">the AI never touches the numbers</div></div></div>
+    <div class="media"><video src="../assets/videos/sheetchat.mp4" poster="../assets/videos/sheetchat-poster.jpg" controls playsinline preload="none" aria-label="SheetChat demo video"></video></div>
+    <div class="stats"><div class="stat"><div class="stat-value">0</div><div class="stat-label">wrong plans from the local AI on 16 test questions</div></div><div class="stat"><div class="stat-value">~4.1 s</div><div class="stat-label">median reply, running on a laptop</div></div><div class="stat"><div class="stat-value">0</div><div class="stat-label">rows of your data sent to the cloud</div></div></div>
     <div class="prose">
 <h2>The problem</h2>
-<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up.</p>
+<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up. And for many teams cloud AI isn't even an option: 27% of organisations have banned generative AI at some point over privacy risks (Cisco, 2024).</p>
 
 <h2>How it works</h2>
 <ol>
@@ -57,6 +57,9 @@
 
 <h2>Private by design</h2>
 <p>It runs a small local model (Qwen 2.5 3B through Ollama), so your data never leaves your computer.</p>
+
+<h2>Does it work?</h2>
+<p>We tested it on 16 questions written in advance (8 direct, 8 follow-ups) against a rules-based baseline. The rules got 10 right and <strong>6 wrong</strong>. The local AI got 9 right, asked for clarification on the rest, and made <strong>zero wrong plans</strong>. For a tool people trust with their numbers, "I'm not sure" beats a confident wrong answer.</p>
 
 <h2>What I learned</h2>
 <p>How to make LLM output dependable by giving the model a narrow job and checking its work, and how much interface design matters for people who have never used a data tool.</p>
