@@ -6,8 +6,11 @@ Videos: set "video" to "assets/videos/<file>.mp4" or {"youtube": "<id>"}.
 """
 from html import escape
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).parent
+# Cache-busting: changes whenever styles.css or site.js change, so browsers never mix old CSS with new HTML.
+ASSET_V = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
 
 SITE = {
     "name": "Ammar Hannun",
@@ -422,7 +425,7 @@ def head(title, description, prefix=""):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{prefix}styles.css">
+  <link rel="stylesheet" href="{prefix}styles.css?v={ASSET_V}">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -459,7 +462,7 @@ def footer(prefix=""):
     <div class="foot"><span>© 2026 {SITE["name"]}</span><span>Sydney, Australia</span></div>
   </div>
 </footer>
-<script src="{prefix}site.js" defer></script>
+<script src="{prefix}site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """

@@ -206,7 +206,7 @@ em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .foot a:hover { color: var(--accent); }
 
 /* ---------- generic reveal ---------- */
-.js .r { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .r { opacity: 0; transform: translateY(28px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }
 .js .r.in { opacity: 1; transform: none; }
 
 /* ================= project page ================= */
