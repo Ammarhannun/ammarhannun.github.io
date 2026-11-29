@@ -362,15 +362,22 @@ ABOUT = {
         "the backend, the interface, and the testing that makes it trustworthy.",
         "Right now I'm most interested in AI agents that do real work, computer vision for healthcare, and understanding "
         "what models actually learn rather than just how well they score.",
-        "I've lived and worked across Sydney, Amman and Saudi Arabia, and I'm happiest in teams where people are honest, "
-        "curious and kind.",
-        "Away from the keyboard you'll find me making art or in the kitchen. Both taught me the same thing coding does: "
-        "try something, look closely, adjust, and try again.",
+        "I speak English and Arabic, I've lived and worked across Sydney, Amman and Saudi Arabia, and I'm happiest in "
+        "teams where people are honest, curious and kind.",
+        "Away from the keyboard I'm usually painting, cooking, running or at the gym, with music on and a book nearby. "
+        "Mostly, I just love appreciating life.",
     ],
     "traits": [
-        ("art", "I'm an artist", "Making art is how I switch off. It's also why I care so much about how the things I build look and feel."),
-        ("cook", "I'm a good cook", "I love cooking for people and experimenting with recipes. A kitchen is just debugging with better smells: taste, adjust, repeat."),
-        ("talk", "I speak two languages", "English and Arabic. Moving between cultures has made me a better listener and a clearer explainer."),
+        ("art", "I'm a painter",
+         "I mostly paint, with some drawing and digital art on the side: landscapes, people and abstract pieces. "
+         "It's a big part of why I care how the things I build look and feel."),
+        ("cook", "I'm a good cook",
+         "I'll cook anything, but day to day it's high-protein, low-calorie meals for myself. When I cook for family, "
+         "the macros go out the window and it's all about making it taste amazing."),
+        ("run", "I run every day",
+         "A run every day and plenty of time at the gym. It's where I clear my head and reset."),
+        ("music", "Music and books",
+         "There's almost always music playing, and I love reading. Small things, but they make the day."),
     ],
 }
 
@@ -394,6 +401,8 @@ DOODLE = ('<svg class="doodle" viewBox="0 0 760 520" aria-hidden="true"><path d=
 
 ICON_ART = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C17 6 6 17 6 31c0 12 9 21 19 21 5 0 6-3 6-6 0-4 3-6 7-6h6c7 0 14-6 14-14C58 15 46 6 32 6Z"/><circle cx="20" cy="26" r="3.5"/><circle cx="31" cy="18" r="3.5"/><circle cx="43" cy="23" r="3.5"/></svg>'
 ICON_COOK = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h40v8c0 9-7 16-16 16h-8C15 54 8 47 8 38v-8Z"/><path d="M48 34h10"/><path d="M20 22c0-4 4-4 4-8M30 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg>'
+ICON_RUN = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="10" r="5"/><path d="M22 26l10-6 8 6 6 8 8 2"/><path d="M32 20l-4 16 10 8-2 14"/><path d="M28 36l-8 10H8"/></svg>'
+ICON_MUSIC = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 48V12l30-6v36"/><ellipse cx="17" cy="48" rx="7" ry="6"/><ellipse cx="47" cy="42" rx="7" ry="6"/></svg>'
 ICON_TALK = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24l-10 9v-9H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z"/><path d="M48 24h8a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v7l-9-7H36"/></svg>'
 
 
@@ -513,7 +522,7 @@ def build_index():
         f"""      <div class="tl-item"><div class="tl-date">{d}</div><div><div class="tl-role">{t.partition(" · ")[0]} <span class="tl-org">at {t.partition(" · ")[2]}</span></div><p class="tl-desc">{desc}</p></div></div>"""
         for t, desc, d in EXPERIENCE)
     cols = "\n".join(f"      <p>{x}</p>" for x in ABOUT["paras"])
-    icons = {"art": ICON_ART, "cook": ICON_COOK, "talk": ICON_TALK}
+    icons = {"art": ICON_ART, "cook": ICON_COOK, "talk": ICON_TALK, "run": ICON_RUN, "music": ICON_MUSIC}
     traits = "\n".join(
         f'      <div class="trait r" style="--d:{k * 0.1:.1f}s">{icons[ic]}<h3>{escape(h)}</h3><p>{escape(tx)}</p></div>'
         for k, (ic, h, tx) in enumerate(ABOUT["traits"]))

@@ -172,13 +172,14 @@ em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .about-cols p { color: var(--muted); font-size: 18px; }
 .about-cols p + p { margin-top: 16px; }
 @media (max-width: 760px) { .about-cols { grid-template-columns: 1fr; gap: 16px; } }
-.traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 64px; }
-@media (max-width: 860px) { .traits { grid-template-columns: 1fr; } }
+.traits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 64px; }
+@media (max-width: 1000px) { .traits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .traits { grid-template-columns: 1fr; } }
 .trait { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px; transition: transform .5s var(--ease), border-color .3s; }
 .trait:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--ink); }
 .trait svg { width: 64px; height: 64px; color: var(--accent); }
 .trait svg path, .trait svg circle, .trait svg ellipse { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.trait h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; margin: 20px 0 10px; }
+.trait h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; margin: 20px 0 10px; }
 .trait p { color: var(--muted); font-size: 16px; }
 /* icons draw themselves when revealed */
 .js .draw path, .js .draw circle, .js .draw ellipse { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.8s var(--ease) .2s; }
