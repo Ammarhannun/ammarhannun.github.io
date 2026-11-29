@@ -259,65 +259,6 @@ PROJECTS = [
 """,
         "tech": ["Python", "scikit-learn", "XGBoost", "xRFM", "pandas", "matplotlib"],
     },
-    {
-        "slug": "llm-find-replace",
-        "size": "small",
-        "title": "LLM Find & Replace",
-        "card": "Describe a pattern in plain English and replace it across a million rows",
-        "card_tech": "Django · Celery · PySpark",
-        "status": "live",
-        "date": "2026",
-        "lead": ("Upload a spreadsheet, type what you want to find in plain English, and replace every "
-                 "match, even across a million rows."),
-        "links": [("Try it live", "https://rhombus-two.vercel.app", True),
-                  ("GitHub", "https://github.com/Ammarhannun/rhombus", False)],
-        "video": {"youtube": "HKKAMtLz8cQ"},
-        "stats": [("1M rows", "processed in about 10 seconds"),
-                  ("8", "Spark partitions in parallel")],
-        "body": """
-<h2>How it works</h2>
-<ol>
-  <li>You type something like "find email addresses" and a replacement such as "REDACTED".</li>
-  <li>An LLM writes the regex, which is checked to make sure it compiles and can't freeze the server with catastrophic backtracking.</li>
-  <li>The API returns a job ID straight away, and a Celery worker runs the replacement in the background with Spark while the page shows live progress.</li>
-  <li>Results come back in pages, so the browser never has to load the whole file.</li>
-</ol>
-
-<h2>Design choices</h2>
-<ul>
-  <li><strong>Celery and Redis:</strong> a big file can take a while, and a browser shouldn't sit waiting on one request. Redis is the job queue, the result store, and a cache so the same request never pays for a second LLM call.</li>
-  <li><strong>Spark:</strong> replacing text in one row doesn't depend on any other row, so the work splits cleanly across every core with no shuffling.</li>
-  <li><strong>Two Django apps:</strong> one for HTTP (uploads, status, results), one for processing (the task, the LLM call, the Spark engine), containerised with Docker Compose.</li>
-</ul>
-""",
-        "tech": ["Django", "Celery", "Redis", "PySpark", "OpenAI", "React", "Docker"],
-    },
-    {
-        "slug": "mimic",
-        "size": "small",
-        "title": "Mimic",
-        "card": "A face-controlled rehab game where an on-screen creature copies your face",
-        "card_tech": "Next.js · MediaPipe · Claude",
-        "status": "live",
-        "date": "Jul 2026",
-        "lead": ("A hands-free facial rehab companion, built in a weekend at a hackathon with an "
-                 "accessibility theme."),
-        "links": [("Try it live", "https://mimic-steel.vercel.app", True)],
-        "video": None,
-        "stats": [],
-        "body": """
-<h2>What it does</h2>
-<ul>
-  <li>A friendly creature mirrors your facial expressions, tracked with <strong>MediaPipe</strong> on your own device.</li>
-  <li><strong>Claude</strong> plans each round of exercises and writes a progress report a therapist can read.</li>
-  <li>Every choice is confirmed with a <strong>blink</strong>, so it never needs a mouse or keyboard.</li>
-</ul>
-
-<h2>Why</h2>
-<p>It's built for people who can't easily use their hands, and for facial rehab exercises that are repetitive and easy to give up on. Turning them into a game makes them something you want to come back to.</p>
-""",
-        "tech": ["TypeScript", "Next.js", "MediaPipe", "Claude", "Vercel AI SDK"],
-    },
 ]
 
 MORE = [
@@ -325,7 +266,6 @@ MORE = [
     ("Toohak", "https://github.com/Ammarhannun/toohak-backend"),
     ("DungeonMania", "https://github.com/Ammarhannun/dnd-campaign-toolkit"),
     ("Train network simulator", "https://github.com/Ammarhannun/train-network-simulator"),
-    ("Huffman compression in C", None),
 ]
 
 EXPERIENCE = [
@@ -426,7 +366,7 @@ def head(title, description, prefix=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{prefix}styles.css?v={ASSET_V}">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -443,6 +383,7 @@ def nav(prefix=""):
       <a class="hide-sm" href="{home}#experience">Experience</a>
       <a class="hide-sm" href="{home}#about">About</a>
       <a class="pill" href="{prefix}{SITE["resume"]}" target="_blank" rel="noopener">Resume</a>
+      <button class="theme-btn" type="button" aria-label="Toggle light and dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -559,10 +500,8 @@ def build_index():
     <div class="stack">
 {stack}
     </div>
-    <div class="list">
-{lst}
-    </div>
-    <p class="also r">Also built: {more}</p>
+{f'    <div class="list">{chr(10)}{lst}{chr(10)}    </div>' if smalls else ''}
+    <p class="also r" style="margin-top:56px">Also built: {more}</p>
   </div>
 </section>
 

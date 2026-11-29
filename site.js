@@ -4,7 +4,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- reveal on scroll ----
-  var reveals = document.querySelectorAll('.r, .tl-item, .draw');
+  var reveals = document.querySelectorAll('.r, .tl-item, .draw, .stack-item');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -43,7 +43,6 @@
     doodle.style.strokeDasharray = doodleLen;
     doodle.style.strokeDashoffset = reduce ? 0 : doodleLen;
   }
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.stack-item'));
   var tl = document.querySelector('.tl');
   var tlFill = document.querySelector('.tl-fill');
 
@@ -70,16 +69,6 @@
       for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
     }
 
-    // stacking cards: earlier cards shrink and dim as the next slides over
-    for (var k = 0; k < cards.length - 1; k++) {
-      var cur = cards[k], nxt = cards[k + 1];
-      var cr = cur.getBoundingClientRect(), nr = nxt.getBoundingClientRect();
-      var overlap = clamp((cr.bottom - nr.top) / cr.height);
-      var card = cur.firstElementChild;
-      card.style.transform = 'scale(' + (1 - overlap * 0.06) + ')';
-      card.style.filter = 'brightness(' + (1 - overlap * 0.12) + ')';
-    }
-
     // experience line fills as you read down
     if (tl && tlFill) {
       var tr = tl.getBoundingClientRect();
@@ -94,6 +83,20 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   frame();
+
+  // ---- light / dark toggle (remembers the choice) ----
+  var themeBtn = document.querySelector('.theme-btn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
 
   // ---- screenshot zoom ----
   var zoomables = document.querySelectorAll('.shot img, .figures img');
