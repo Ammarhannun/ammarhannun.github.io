@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="nav">
@@ -31,14 +32,14 @@
   <a class="back" href="../#projects">← All projects</a>
   <article>
     <header class="p-head">
-      <div class="tags"><span class="tag tag-live">Live</span><span class="date">2026</span></div>
-      <h1>LLM Find &amp; Replace</h1>
-      <p class="p-lead">Upload a spreadsheet, type what you want to find in plain English, and replace every match, even across a million rows.</p>
-      <div class="btns"><a class="btn btn-primary" href="https://rhombus-two.vercel.app" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn" href="https://github.com/Ammarhannun/rhombus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></div>
+      <div class="tags reveal"><span class="tag tag-live">Live</span><span class="date">2026</span></div>
+      <h1 class="reveal" style="--d:.06s">LLM Find &amp; Replace</h1>
+      <p class="p-lead reveal" style="--d:.12s">Upload a spreadsheet, type what you want to find in plain English, and replace every match, even across a million rows.</p>
+      <div class="btns reveal" style="--d:.18s"><a class="btn btn-primary" href="https://rhombus-two.vercel.app" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn" href="https://github.com/Ammarhannun/rhombus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></div>
     </header>
-    <div class="media"><iframe src="https://www.youtube-nocookie.com/embed/HKKAMtLz8cQ?rel=0" title="LLM Find &amp; Replace demo video" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>
-    <div class="stats"><div class="stat"><div class="stat-value">1M rows</div><div class="stat-label">processed in about 10 seconds</div></div><div class="stat"><div class="stat-value">8</div><div class="stat-label">Spark partitions in parallel</div></div></div>
-    <div class="prose">
+    <div class="media reveal"><iframe src="https://www.youtube-nocookie.com/embed/HKKAMtLz8cQ?rel=0" title="LLM Find &amp; Replace demo video" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>
+    <div class="stats"><div class="stat reveal" style="--d:0.00s"><div class="stat-value">1M rows</div><div class="stat-label">processed in about 10 seconds</div></div><div class="stat reveal" style="--d:0.06s"><div class="stat-value">8</div><div class="stat-label">Spark partitions in parallel</div></div></div>
+    <div class="prose reveal">
 <h2>How it works</h2>
 <ol>
   <li>You type something like "find email addresses" and a replacement such as "REDACTED".</li>
@@ -59,14 +60,15 @@
   </article>
   <nav class="p-next" aria-label="More projects">
     <a href="ml-benchmarking.html"><span class="label">← Previous</span>ML Benchmarking: xRFM vs XGBoost vs Random Forest</a>
-    <a href="mimic.html" style="text-align:right"><span class="label">Next →</span>Mimic</a>
+    <a href="mimic.html"><span class="label">Next →</span>Mimic</a>
   </nav>
 </main>
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Ammar Hannun · Sydney</span>
-    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a> · <a href="https://github.com/Ammarhannun" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

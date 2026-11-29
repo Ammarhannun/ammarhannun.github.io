@@ -91,7 +91,10 @@ PROJECTS = [
         "lead": ("A mobile app that lets staff at a community organisation in regional NSW record "
                  "each program session, even with no internet connection."),
         "links": [],
-        "video": None,
+        "gallery": [("assets/projects/galumali/home.jpg", "Home: pick what you ran today, most-used programs first"),
+                    ("assets/projects/galumali/form.jpg", "Recording a session: program, activity, times and place"),
+                    ("assets/projects/galumali/attendance.jpg", "Attendance split by adults and children, totals worked out for you"),
+                    ("assets/projects/galumali/records.jpg", "Submitted records and a one-click export in the client's spreadsheet layout")],
         "stats": [("7 of 8", "client requests delivered in sprint 2"),
                   ("Offline", "records save on the phone and sync later"),
                   ("199", "automated tests (backend + frontend)")],
@@ -175,7 +178,8 @@ PROJECTS = [
                  "tumour outlined, computed in your browser so the image never leaves your device."),
         "links": [("Try it live", "https://huggingface.co/spaces/AmmarHannun/breast-ultrasound-analyser", True),
                   ("GitHub", "https://github.com/Ammarhannun/breast-cancer-classification-segmentation", False)],
-        "video": None,
+        "gallery": [("assets/projects/breast-cancer/malignant.jpg", "A malignant scan: flagged at 100%, with the lesion outlined in red"),
+                    ("assets/projects/breast-cancer/benign.jpg", "A benign scan: 86% benign, with the whole mass outlined")],
         "stats": [("84.6%", "test accuracy"),
                   ("81%", "of cancers caught (malignant recall)"),
                   ("0.67", "IoU on tumour outlines")],
@@ -381,6 +385,7 @@ def head(title, description, prefix=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{prefix}styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 """
@@ -402,13 +407,14 @@ def nav(prefix=""):
 """
 
 
-def footer():
+def footer(prefix=""):
     return f"""<footer class="footer">
   <div class="wrap">
     <span>© 2026 {SITE["name"]} · Sydney</span>
-    <span><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></span>
+    <span><a href="mailto:{SITE["email"]}">{SITE["email"]}</a> · <a href="{SITE["github"]}" target="_blank" rel="noopener">GitHub</a> · <a href="{SITE["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
+<script src="{prefix}site.js" defer></script>
 </body>
 </html>
 """
@@ -427,62 +433,78 @@ def youtube_id(p):
     return v.get("youtube") if isinstance(v, dict) else None
 
 
-def card(p):
-    url = f"projects/{p['slug']}.html"
-    if p["size"] == "small":
-        return f"""      <a class="card card-small" href="{url}">
-        <div class="card-body">
-          <div>{status_tag(p)}</div>
-          <span class="card-title">{escape(p["title"])}</span>
-          <span class="card-desc">{escape(p["card"])}</span>
-          <span class="card-tech">{escape(p["card_tech"])}</span>
-        </div>
-      </a>"""
+def thumb_src(p):
+    if p.get("thumb"):
+        return p["thumb"]
+    if p.get("poster"):
+        return p["poster"]
+    if p.get("gallery"):
+        return p["gallery"][0][0]
     yt = youtube_id(p)
-    if p.get("thumb") or p.get("poster"):
-        media = f'<img src="{p.get("thumb") or p["poster"]}" alt="" loading="lazy">'
-    elif yt:
-        media = f'<img src="https://img.youtube.com/vi/{yt}/hqdefault.jpg" alt="" loading="lazy">'
-    else:
-        media = f'<div class="thumb" aria-hidden="true"><span class="circle">{PLAY_SVG}</span>Demo coming soon</div>'
-    play = f'<span class="play" aria-hidden="true">{PLAY_SVG}</span>' if (p.get("video")) else ""
-    return f"""      <a class="card card-big" href="{url}">
-        <div class="card-media">{media}{status_tag(p)}{play}</div>
-        <div class="card-body">
-          <span class="card-title">{escape(p["title"])}</span>
+    if yt:
+        return f"https://img.youtube.com/vi/{yt}/hqdefault.jpg"
+    return None
+
+
+def card(p, featured=False, delay=0):
+    url = f"projects/{p['slug']}.html"
+    arrow = f'<span class="arrow">{ARROW_SVG}</span>'
+    body = f"""<div class="card-body">
+          {'<div>' + status_tag(p) + '</div>' if p["size"] == "small" and p["status"] else ''}
+          <span class="card-title">{escape(p["title"])}{arrow}</span>
           <span class="card-desc">{escape(p["card"])}</span>
           <span class="card-tech">{escape(p["card_tech"])}</span>
-        </div>
+        </div>"""
+    if p["size"] == "small":
+        return f'      <a class="card card-small reveal" style="--d:{delay}s" href="{url}">\n        {body}\n      </a>'
+    src = thumb_src(p)
+    media = (f'<img src="{src}" alt="" loading="lazy">' if src else
+             f'<div class="thumb" aria-hidden="true"><span class="circle">{PLAY_SVG}</span>Demo coming soon</div>')
+    play = f'<span class="play" aria-hidden="true">{PLAY_SVG}</span>' if p.get("video") else ""
+    cls = "card card-big card-featured" if featured else "card card-big"
+    return f"""      <a class="{cls} reveal" style="--d:{delay}s" href="{url}">
+        <div class="card-media">{media}{status_tag(p)}{play}</div>
+        {body}
       </a>"""
 
 
 def rows(items):
+    return "\n".join(
+        f"""        <div class="row">
+          <div><div class="row-title">{title}</div><div class="row-sub">{sub}</div></div>
+          <div class="row-date">{date}</div>
+        </div>""" for title, sub, date in items)
+
+
+def timeline(items):
     out = []
-    for title, sub, date in items:
-        out.append(f"""      <div class="row">
-        <div><div class="row-title">{title}</div><div class="row-sub">{sub}</div></div>
-        <div class="row-date">{date}</div>
+    for i, (title, desc, date) in enumerate(items):
+        role, _, org = title.partition(" · ")
+        out.append(f"""      <div class="t-item reveal" style="--d:{i * 0.06:.2f}s">
+        <div class="t-date">{date}</div>
+        <div><div class="t-title">{role} <span class="t-org">· {org}</span></div><p class="t-desc">{desc}</p></div>
       </div>""")
     return "\n".join(out)
 
 
 def build_index():
-    big = "\n".join(card(p) for p in PROJECTS if p["size"] == "big")
-    small = "\n".join(card(p) for p in PROJECTS if p["size"] == "small")
+    bigs = [p for p in PROJECTS if p["size"] == "big"]
+    big = "\n".join(card(p, featured=(i == 0), delay=(0 if i == 0 else (i - 1) % 2 * 0.08)) for i, p in enumerate(bigs))
+    small = "\n".join(card(p, delay=i * 0.08) for i, p in enumerate(p for p in PROJECTS if p["size"] == "small"))
     more = " · ".join(
         f'<a href="{u}" target="_blank" rel="noopener">{escape(t)}</a>' if u else escape(t)
         for t, u in MORE)
-    about = "\n".join(f'    <p class="about">{escape(a)}</p>' for a in ABOUT)
+    about = "\n".join(f'    <p class="about reveal">{escape(a)}</p>' for a in ABOUT)
     html = head(f'{SITE["name"]} · AI Engineer',
                 "Ammar Hannun builds complete AI apps, from the model to the deployed product.")
     html += nav()
     html += f"""<main>
-<section class="intro">
+<section class="hero">
   <div class="wrap">
-    <h1>{SITE["name"]}</h1>
-    <p class="intro-lead">{escape(SITE["intro"])}</p>
-    <p class="intro-meta">{SITE["meta"]}</p>
-    <div class="btns">
+    <span class="hero-eyebrow reveal"><span class="dot"></span>{SITE["meta"]}</span>
+    <h1 class="reveal" style="--d:.08s">Hi, I'm <span class="grad">{SITE["name"].split()[0]}</span>.<br>I build AI that ships.</h1>
+    <p class="hero-lead reveal" style="--d:.16s">{escape(SITE["intro"])}</p>
+    <div class="btns reveal" style="--d:.24s">
       <a class="btn btn-primary" href="mailto:{SITE["email"]}">{MAIL_SVG} Email me</a>
       <a class="btn" href="{SITE["github"]}" target="_blank" rel="noopener">{GITHUB_SVG} GitHub</a>
       <a class="btn" href="{SITE["linkedin"]}" target="_blank" rel="noopener">{LINKEDIN_SVG} LinkedIn</a>
@@ -492,47 +514,44 @@ def build_index():
 
 <section class="section" id="projects">
   <div class="wrap">
-    <h2 class="section-title">Projects</h2>
+    <div class="section-head reveal"><h2 class="section-title">Projects</h2><span class="section-note">Click any project for the full story</span></div>
     <div class="cards">
 {big}
     </div>
     <div class="cards cards-small">
 {small}
     </div>
-    <p class="more"><span>Also built:</span> {more}</p>
+    <p class="more reveal"><span>Also built:</span> {more}</p>
   </div>
 </section>
 
 <section class="section" id="experience">
   <div class="wrap">
-    <h2 class="section-title">Experience</h2>
-    <div class="list">
-{rows(EXPERIENCE)}
+    <div class="section-head reveal"><h2 class="section-title">Experience</h2></div>
+    <div class="timeline">
+{timeline(EXPERIENCE)}
     </div>
   </div>
 </section>
 
 <section class="section" id="education">
   <div class="wrap">
-    <h2 class="section-title">Education</h2>
-    <div class="list">
+    <div class="split">
+      <div class="panel reveal">
+        <h3>Education</h3>
 {rows(EDUCATION)}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="achievements">
-  <div class="wrap">
-    <h2 class="section-title">Achievements and certificates</h2>
-    <div class="list">
+      </div>
+      <div class="panel reveal" style="--d:.08s">
+        <h3>Achievements and certificates</h3>
 {rows(ACHIEVEMENTS)}
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="about">
   <div class="wrap">
-    <h2 class="section-title">About</h2>
+    <div class="section-head reveal"><h2 class="section-title">About</h2></div>
 {about}
   </div>
 </section>
@@ -545,17 +564,24 @@ def build_index():
 def media_block(p):
     yt = youtube_id(p)
     if yt:
-        return (f'<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" '
+        return (f'<div class="media reveal"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" '
                 f'title="{escape(p["title"])} demo video" loading="lazy" allowfullscreen '
                 f'allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
         poster = f' poster="../{p["poster"]}"' if p.get("poster") else ""
-        return (f'<div class="media"><video src="../{p["video"]}"{poster} controls playsinline '
+        return (f'<div class="media reveal"><video src="../{p["video"]}"{poster} controls playsinline '
                 f'preload="none" aria-label="{escape(p["title"])} demo video"></video></div>')
+    if p.get("gallery"):
+        shots = p["gallery"]
+        cols = " cols-1" if len(shots) == 1 else ""
+        figs = "\n".join(
+            f'      <figure class="shot reveal" style="--d:{i % 2 * 0.08}s"><img src="../{src}" alt="{escape(cap)}" loading="lazy"><figcaption>{escape(cap)}</figcaption></figure>'
+            for i, (src, cap) in enumerate(shots))
+        return f'<div class="gallery{cols}">\n{figs}\n    </div>'
     if p.get("image"):
         src, alt = p["image"]
-        return f'<div class="media media-img"><img src="../{src}" alt="{escape(alt)}"></div>'
-    return (f'<div class="media media-soon"><span class="circle">{PLAY_SVG}</span>'
+        return f'<div class="media media-img reveal"><img src="../{src}" alt="{escape(alt)}"></div>'
+    return (f'<div class="media media-soon reveal"><span class="circle">{PLAY_SVG}</span>'
             f'Demo video coming soon</div>')
 
 
@@ -568,8 +594,8 @@ def build_project(i, p):
         f'{GITHUB_SVG if "github.com" in href else ""}{escape(label)}{"" if "github.com" in href else " " + ARROW_SVG}</a>'
         for label, href, primary in p["links"])
     stats = "".join(
-        f'<div class="stat"><div class="stat-value">{escape(v)}</div><div class="stat-label">{escape(l)}</div></div>'
-        for v, l in p["stats"])
+        f'<div class="stat reveal" style="--d:{k * 0.06:.2f}s"><div class="stat-value">{escape(v)}</div><div class="stat-label">{escape(l)}</div></div>'
+        for k, (v, l) in enumerate(p["stats"]))
     tech = "".join(f'<span class="chip">{escape(t)}</span>' for t in p["tech"])
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
 
@@ -579,14 +605,14 @@ def build_project(i, p):
   <a class="back" href="../#projects">← All projects</a>
   <article>
     <header class="p-head">
-      <div class="tags">{tags}<span class="date">{escape(p["date"])}</span></div>
-      <h1>{escape(p["title"])}</h1>
-      <p class="p-lead">{escape(p["lead"])}</p>
-      {f'<div class="btns">{links}</div>' if links else ''}
+      <div class="tags reveal">{tags}<span class="date">{escape(p["date"])}</span></div>
+      <h1 class="reveal" style="--d:.06s">{escape(p["title"])}</h1>
+      <p class="p-lead reveal" style="--d:.12s">{escape(p["lead"])}</p>
+      {f'<div class="btns reveal" style="--d:.18s">{links}</div>' if links else ''}
     </header>
     {media_block(p)}
     {f'<div class="stats">{stats}</div>' if stats else ''}
-    <div class="prose">
+    <div class="prose reveal">
 {p["body"].strip()}
       <h2>Tech stack</h2>
       <div class="chips">{tech}</div>
@@ -594,11 +620,11 @@ def build_project(i, p):
   </article>
   <nav class="p-next" aria-label="More projects">
     <a href="{prev_p['slug']}.html"><span class="label">← Previous</span>{escape(prev_p["title"])}</a>
-    <a href="{next_p['slug']}.html" style="text-align:right"><span class="label">Next →</span>{escape(next_p["title"])}</a>
+    <a href="{next_p['slug']}.html"><span class="label">Next →</span>{escape(next_p["title"])}</a>
   </nav>
 </main>
 """
-    html += footer()
+    html += footer(prefix="../")
     (ROOT / "projects").mkdir(exist_ok=True)
     (ROOT / "projects" / f'{p["slug"]}.html').write_text(html)
 

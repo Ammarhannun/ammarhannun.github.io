@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="nav">
@@ -28,12 +29,12 @@
   </div>
 </header>
 <main>
-<section class="intro">
+<section class="hero">
   <div class="wrap">
-    <h1>Ammar Hannun</h1>
-    <p class="intro-lead">AI engineer and UNSW Computer Science student. I build complete AI apps, from the model to the deployed product, and make their outputs dependable through validation and testing.</p>
-    <p class="intro-meta"><strong>AI &amp; Growth Intern at InsightWise</strong> · Sydney · Open to AI/ML roles</p>
-    <div class="btns">
+    <span class="hero-eyebrow reveal"><span class="dot"></span><strong>AI &amp; Growth Intern at InsightWise</strong> · Sydney · Open to AI/ML roles</span>
+    <h1 class="reveal" style="--d:.08s">Hi, I'm <span class="grad">Ammar</span>.<br>I build AI that ships.</h1>
+    <p class="hero-lead reveal" style="--d:.16s">AI engineer and UNSW Computer Science student. I build complete AI apps, from the model to the deployed product, and make their outputs dependable through validation and testing.</p>
+    <div class="btns reveal" style="--d:.24s">
       <a class="btn btn-primary" href="mailto:aahannun@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> Email me</a>
       <a class="btn" href="https://github.com/Ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.99 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0z"/></svg> LinkedIn</a>
@@ -43,90 +44,95 @@
 
 <section class="section" id="projects">
   <div class="wrap">
-    <h2 class="section-title">Projects</h2>
+    <div class="section-head reveal"><h2 class="section-title">Projects</h2><span class="section-note">Click any project for the full story</span></div>
     <div class="cards">
-      <a class="card card-big" href="projects/finio.html">
+      <a class="card card-big card-featured reveal" style="--d:0s" href="projects/finio.html">
         <div class="card-media"><img src="assets/videos/finio-poster.jpg" alt="" loading="lazy"><span class="tag tag-live">Live</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span></div>
         <div class="card-body">
-          <span class="card-title">Finio</span>
+          
+          <span class="card-title">Finio<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">AI personal finance app with a tool-calling coach</span>
           <span class="card-tech">FastAPI · OpenAI · RAG</span>
         </div>
       </a>
-      <a class="card card-big" href="projects/galumali.html">
-        <div class="card-media"><div class="thumb" aria-hidden="true"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo coming soon</div><span class="tag">Client project</span></div>
+      <a class="card card-big reveal" style="--d:0.0s" href="projects/galumali.html">
+        <div class="card-media"><img src="assets/projects/galumali/home.jpg" alt="" loading="lazy"><span class="tag">Client project</span></div>
         <div class="card-body">
-          <span class="card-title">Galuma-li Community Hub</span>
+          
+          <span class="card-title">Galuma-li Community Hub<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">Offline-first app for recording community programs, built for a real client</span>
           <span class="card-tech">FastAPI · React · PostgreSQL</span>
         </div>
       </a>
-      <a class="card card-big" href="projects/sheetchat.html">
+      <a class="card card-big reveal" style="--d:0.08s" href="projects/sheetchat.html">
         <div class="card-media"><img src="assets/videos/sheetchat-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span></div>
         <div class="card-body">
-          <span class="card-title">SheetChat</span>
+          
+          <span class="card-title">SheetChat<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">Ask questions about a spreadsheet in plain English, privately on your own computer</span>
           <span class="card-tech">React · Python · local LLM</span>
         </div>
       </a>
-      <a class="card card-big" href="projects/breast-cancer.html">
-        <div class="card-media"><div class="thumb" aria-hidden="true"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo coming soon</div><span class="tag tag-live">Live</span></div>
+      <a class="card card-big reveal" style="--d:0.0s" href="projects/breast-cancer.html">
+        <div class="card-media"><img src="assets/projects/breast-cancer/malignant.jpg" alt="" loading="lazy"><span class="tag tag-live">Live</span></div>
         <div class="card-body">
-          <span class="card-title">Breast Cancer Ultrasound Analysis</span>
+          
+          <span class="card-title">Breast Cancer Ultrasound Analysis<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">Classifies ultrasound scans and outlines the tumour, running entirely in your browser</span>
           <span class="card-tech">PyTorch · ResNet-50 · U-Net</span>
         </div>
       </a>
-      <a class="card card-big" href="projects/ml-benchmarking.html">
+      <a class="card card-big reveal" style="--d:0.08s" href="projects/ml-benchmarking.html">
         <div class="card-media"><img src="assets/projects/ml-benchmarking/chart2.png" alt="" loading="lazy"></div>
         <div class="card-body">
-          <span class="card-title">ML Benchmarking: xRFM vs XGBoost vs Random Forest</span>
+          
+          <span class="card-title">ML Benchmarking: xRFM vs XGBoost vs Random Forest<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">Does a new kernel method beat tree models on real tabular data?</span>
           <span class="card-tech">scikit-learn · XGBoost · xRFM</span>
         </div>
       </a>
     </div>
     <div class="cards cards-small">
-      <a class="card card-small" href="projects/llm-find-replace.html">
+      <a class="card card-small reveal" style="--d:0.0s" href="projects/llm-find-replace.html">
         <div class="card-body">
           <div><span class="tag tag-live">Live</span></div>
-          <span class="card-title">LLM Find &amp; Replace</span>
+          <span class="card-title">LLM Find &amp; Replace<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">Describe a pattern in plain English and replace it across a million rows</span>
           <span class="card-tech">Django · Celery · PySpark</span>
         </div>
       </a>
-      <a class="card card-small" href="projects/mimic.html">
+      <a class="card card-small reveal" style="--d:0.08s" href="projects/mimic.html">
         <div class="card-body">
           <div><span class="tag tag-live">Live</span></div>
-          <span class="card-title">Mimic</span>
+          <span class="card-title">Mimic<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
           <span class="card-desc">A face-controlled rehab game where an on-screen creature copies your face</span>
           <span class="card-tech">Next.js · MediaPipe · Claude</span>
         </div>
       </a>
     </div>
-    <p class="more"><span>Also built:</span> iNaturalist species classifier · <a href="https://github.com/Ammarhannun/toohak-backend" target="_blank" rel="noopener">Toohak</a> · <a href="https://github.com/Ammarhannun/dnd-campaign-toolkit" target="_blank" rel="noopener">DungeonMania</a> · <a href="https://github.com/Ammarhannun/train-network-simulator" target="_blank" rel="noopener">Train network simulator</a> · Huffman compression in C</p>
+    <p class="more reveal"><span>Also built:</span> iNaturalist species classifier · <a href="https://github.com/Ammarhannun/toohak-backend" target="_blank" rel="noopener">Toohak</a> · <a href="https://github.com/Ammarhannun/dnd-campaign-toolkit" target="_blank" rel="noopener">DungeonMania</a> · <a href="https://github.com/Ammarhannun/train-network-simulator" target="_blank" rel="noopener">Train network simulator</a> · Huffman compression in C</p>
   </div>
 </section>
 
 <section class="section" id="experience">
   <div class="wrap">
-    <h2 class="section-title">Experience</h2>
-    <div class="list">
-      <div class="row">
-        <div><div class="row-title">AI &amp; Growth Intern · InsightWise</div><div class="row-sub">Product and workflow decisions for an AI-powered request-for-proposal (RFP) platform, including the design of a reference master proposal feature.</div></div>
-        <div class="row-date">Sep 2026 – now</div>
+    <div class="section-head reveal"><h2 class="section-title">Experience</h2></div>
+    <div class="timeline">
+      <div class="t-item reveal" style="--d:0.00s">
+        <div class="t-date">Sep 2026 – now</div>
+        <div><div class="t-title">AI &amp; Growth Intern <span class="t-org">· InsightWise</span></div><p class="t-desc">Product and workflow decisions for an AI-powered request-for-proposal (RFP) platform, including the design of a reference master proposal feature.</p></div>
       </div>
-      <div class="row">
-        <div><div class="row-title">AI Automation Intern · EDGO</div><div class="row-sub">Power Automate workflows across SharePoint, Outlook and Excel, a Power Apps sign-up platform, and document extraction with AI Builder. Amman, Jordan.</div></div>
-        <div class="row-date">Jan – Feb 2026</div>
+      <div class="t-item reveal" style="--d:0.06s">
+        <div class="t-date">Jan – Feb 2026</div>
+        <div><div class="t-title">AI Automation Intern <span class="t-org">· EDGO</span></div><p class="t-desc">Power Automate workflows across SharePoint, Outlook and Excel, a Power Apps sign-up platform, and document extraction with AI Builder. Amman, Jordan.</p></div>
       </div>
-      <div class="row">
-        <div><div class="row-title">Peer Mentor · UNSW College</div><div class="row-sub">Helped new students settle into university with study strategies and support.</div></div>
-        <div class="row-date">Sep 2025 – Jan 2026</div>
+      <div class="t-item reveal" style="--d:0.12s">
+        <div class="t-date">Sep 2025 – Jan 2026</div>
+        <div><div class="t-title">Peer Mentor <span class="t-org">· UNSW College</span></div><p class="t-desc">Helped new students settle into university with study strategies and support.</p></div>
       </div>
-      <div class="row">
-        <div><div class="row-title">Consultant · International Group for Educational Consultancy</div><div class="row-sub">Guided students through university applications. Saudi Arabia.</div></div>
-        <div class="row-date">Oct – Nov 2023</div>
+      <div class="t-item reveal" style="--d:0.18s">
+        <div class="t-date">Oct – Nov 2023</div>
+        <div><div class="t-title">Consultant <span class="t-org">· International Group for Educational Consultancy</span></div><p class="t-desc">Guided students through university applications. Saudi Arabia.</p></div>
       </div>
     </div>
   </div>
@@ -134,43 +140,40 @@
 
 <section class="section" id="education">
   <div class="wrap">
-    <h2 class="section-title">Education</h2>
-    <div class="list">
-      <div class="row">
-        <div><div class="row-title">UNSW Sydney</div><div class="row-sub">Bachelor of Computer Science, AI specialisation · WAM 78</div></div>
-        <div class="row-date">2025 – Mar 2027</div>
+    <div class="split">
+      <div class="panel reveal">
+        <h3>Education</h3>
+        <div class="row">
+          <div><div class="row-title">UNSW Sydney</div><div class="row-sub">Bachelor of Computer Science, AI specialisation · WAM 78</div></div>
+          <div class="row-date">2025 – Mar 2027</div>
+        </div>
+        <div class="row">
+          <div><div class="row-title">UNSW College</div><div class="row-sub">Diploma in Computer Science</div></div>
+          <div class="row-date">2024</div>
+        </div>
       </div>
-      <div class="row">
-        <div><div class="row-title">UNSW College</div><div class="row-sub">Diploma in Computer Science</div></div>
-        <div class="row-date">2024</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="achievements">
-  <div class="wrap">
-    <h2 class="section-title">Achievements and certificates</h2>
-    <div class="list">
-      <div class="row">
-        <div><div class="row-title">3rd place, Debugged Hackathon</div><div class="row-sub">Built AURA, a campus social app, in a four-person team</div></div>
-        <div class="row-date">2026</div>
-      </div>
-      <div class="row">
-        <div><div class="row-title">Leadership Foundations</div><div class="row-sub">UNSW</div></div>
-        <div class="row-date">Aug 2026</div>
-      </div>
-      <div class="row">
-        <div><div class="row-title">Data Analytics Job Simulation</div><div class="row-sub">Deloitte Australia · Forage</div></div>
-        <div class="row-date">Jul 2026</div>
-      </div>
-      <div class="row">
-        <div><div class="row-title">Fundamentals of MCP</div><div class="row-sub">Hugging Face</div></div>
-        <div class="row-date">Jul 2026</div>
-      </div>
-      <div class="row">
-        <div><div class="row-title">Career Essentials in Generative AI</div><div class="row-sub">Microsoft and LinkedIn</div></div>
-        <div class="row-date">Feb 2026</div>
+      <div class="panel reveal" style="--d:.08s">
+        <h3>Achievements and certificates</h3>
+        <div class="row">
+          <div><div class="row-title">3rd place, Debugged Hackathon</div><div class="row-sub">Built AURA, a campus social app, in a four-person team</div></div>
+          <div class="row-date">2026</div>
+        </div>
+        <div class="row">
+          <div><div class="row-title">Leadership Foundations</div><div class="row-sub">UNSW</div></div>
+          <div class="row-date">Aug 2026</div>
+        </div>
+        <div class="row">
+          <div><div class="row-title">Data Analytics Job Simulation</div><div class="row-sub">Deloitte Australia · Forage</div></div>
+          <div class="row-date">Jul 2026</div>
+        </div>
+        <div class="row">
+          <div><div class="row-title">Fundamentals of MCP</div><div class="row-sub">Hugging Face</div></div>
+          <div class="row-date">Jul 2026</div>
+        </div>
+        <div class="row">
+          <div><div class="row-title">Career Essentials in Generative AI</div><div class="row-sub">Microsoft and LinkedIn</div></div>
+          <div class="row-date">Feb 2026</div>
+        </div>
       </div>
     </div>
   </div>
@@ -178,17 +181,18 @@
 
 <section class="section" id="about">
   <div class="wrap">
-    <h2 class="section-title">About</h2>
-    <p class="about">I&#x27;m most interested in AI agents that do real work, computer vision for healthcare, and understanding what models actually learn, not just how well they score.</p>
-    <p class="about">I speak English and Arabic.</p>
+    <div class="section-head reveal"><h2 class="section-title">About</h2></div>
+    <p class="about reveal">I&#x27;m most interested in AI agents that do real work, computer vision for healthcare, and understanding what models actually learn, not just how well they score.</p>
+    <p class="about reveal">I speak English and Arabic.</p>
   </div>
 </section>
 </main>
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Ammar Hannun · Sydney</span>
-    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a> · <a href="https://github.com/Ammarhannun" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>

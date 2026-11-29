@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="nav">
@@ -31,14 +32,14 @@
   <a class="back" href="../#projects">← All projects</a>
   <article>
     <header class="p-head">
-      <div class="tags"><span class="tag tag-live">Live</span><span class="date">Jul 2026</span></div>
-      <h1>Mimic</h1>
-      <p class="p-lead">A hands-free facial rehab companion, built in a weekend at a hackathon with an accessibility theme.</p>
-      <div class="btns"><a class="btn btn-primary" href="https://mimic-steel.vercel.app" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <div class="tags reveal"><span class="tag tag-live">Live</span><span class="date">Jul 2026</span></div>
+      <h1 class="reveal" style="--d:.06s">Mimic</h1>
+      <p class="p-lead reveal" style="--d:.12s">A hands-free facial rehab companion, built in a weekend at a hackathon with an accessibility theme.</p>
+      <div class="btns reveal" style="--d:.18s"><a class="btn btn-primary" href="https://mimic-steel.vercel.app" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </header>
-    <div class="media media-soon"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
+    <div class="media media-soon reveal"><span class="circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>Demo video coming soon</div>
     
-    <div class="prose">
+    <div class="prose reveal">
 <h2>What it does</h2>
 <ul>
   <li>A friendly creature mirrors your facial expressions, tracked with <strong>MediaPipe</strong> on your own device.</li>
@@ -54,14 +55,15 @@
   </article>
   <nav class="p-next" aria-label="More projects">
     <a href="llm-find-replace.html"><span class="label">← Previous</span>LLM Find &amp; Replace</a>
-    <a href="finio.html" style="text-align:right"><span class="label">Next →</span>Finio</a>
+    <a href="finio.html"><span class="label">Next →</span>Finio</a>
   </nav>
 </main>
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Ammar Hannun · Sydney</span>
-    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a></span>
+    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a> · <a href="https://github.com/Ammarhannun" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
+<script src="../site.js" defer></script>
 </body>
 </html>
