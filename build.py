@@ -493,7 +493,7 @@ def thumb_src(p):
 
 def stack_card(i, p):
     src = thumb_src(p)
-    media = f'<img src="{src}" alt="" loading="lazy">' if src else '<span class="soon">Demo coming soon</span>'
+    media = f'<img src="{src}" alt="" decoding="async">' if src else '<span class="soon">Demo coming soon</span>'
     return f"""      <div class="stack-item" style="--i:{i}">
         <a class="pcard" href="projects/{p['slug']}.html">
           <div class="pcard-text">
