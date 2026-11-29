@@ -12,71 +12,75 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="nav-name" href="../">Ammar Hannun</a>
+    <a class="logo" href="../">Ammar<span>.</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="../#projects">Projects</a>
+      <a href="../#work">Work</a>
       <a class="hide-sm" href="../#experience">Experience</a>
       <a class="hide-sm" href="../#about">About</a>
-      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="pill" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <a class="back" href="../#projects">← All projects</a>
-  <article>
-    <header class="p-head">
-      <div class="tags reveal"><span class="tag">Client project</span><span class="tag">Scrum Master</span><span class="date">Oct 2026 – now</span></div>
-      <h1 class="reveal" style="--d:.06s">Galuma-li Community Hub</h1>
-      <p class="p-lead reveal" style="--d:.12s">A mobile app that lets staff at a community organisation in regional NSW record each program session, even with no internet connection.</p>
+<main class="page">
+  <div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <header class="p-hero">
+      <div class="p-meta"><span class="badge">Client project</span><span class="badge">Scrum Master</span><span>Oct 2026 – now</span></div>
+      <h1><span class="line"><span style="animation-delay:0.0s">Galuma-li Community Hub</span></span></h1>
+      <p class="p-lead">A mobile app that lets staff at a community organisation in regional NSW record each program session, even with no internet connection.</p>
       
     </header>
     <div class="gallery">
-      <figure class="shot reveal" style="--d:0.0s"><img src="../assets/projects/galumali/home.jpg" alt="Home: pick what you ran today, most-used programs first" loading="lazy"><figcaption>Home: pick what you ran today, most-used programs first</figcaption></figure>
-      <figure class="shot reveal" style="--d:0.08s"><img src="../assets/projects/galumali/form.jpg" alt="Recording a session: program, activity, times and place" loading="lazy"><figcaption>Recording a session: program, activity, times and place</figcaption></figure>
-      <figure class="shot reveal" style="--d:0.0s"><img src="../assets/projects/galumali/attendance.jpg" alt="Attendance split by adults and children, totals worked out for you" loading="lazy"><figcaption>Attendance split by adults and children, totals worked out for you</figcaption></figure>
-      <figure class="shot reveal" style="--d:0.08s"><img src="../assets/projects/galumali/records.jpg" alt="Submitted records and a one-click export in the client&#x27;s spreadsheet layout" loading="lazy"><figcaption>Submitted records and a one-click export in the client&#x27;s spreadsheet layout</figcaption></figure>
+      <figure class="shot r"><img src="../assets/projects/galumali/home.jpg" alt="Home: pick what you ran today, most-used programs first" loading="lazy"><figcaption>Home: pick what you ran today, most-used programs first</figcaption></figure>
+      <figure class="shot r"><img src="../assets/projects/galumali/form.jpg" alt="Recording a session: program, activity, times and place" loading="lazy"><figcaption>Recording a session: program, activity, times and place</figcaption></figure>
+      <figure class="shot r"><img src="../assets/projects/galumali/attendance.jpg" alt="Attendance split by adults and children, totals worked out for you" loading="lazy"><figcaption>Attendance split by adults and children, totals worked out for you</figcaption></figure>
+      <figure class="shot r"><img src="../assets/projects/galumali/records.jpg" alt="Submitted records and a one-click export in the client&#x27;s spreadsheet layout" loading="lazy"><figcaption>Submitted records and a one-click export in the client&#x27;s spreadsheet layout</figcaption></figure>
     </div>
-    <div class="stats"><div class="stat reveal" style="--d:0.00s"><div class="stat-value">7 of 8</div><div class="stat-label">client requests delivered in sprint 2</div></div><div class="stat reveal" style="--d:0.06s"><div class="stat-value">Offline</div><div class="stat-label">records save on the phone and sync later</div></div><div class="stat reveal" style="--d:0.12s"><div class="stat-value">199</div><div class="stat-label">automated tests (backend + frontend)</div></div></div>
-    <div class="prose reveal">
-<h2>The problem</h2>
+    <div class="stats"><div class="stat r" style="--d:0.00s"><div class="stat-v">7 of 8</div><div class="stat-l">client requests delivered in sprint 2</div></div><div class="stat r" style="--d:0.08s"><div class="stat-v">Offline</div><div class="stat-l">records save on the phone and sync later</div></div><div class="stat r" style="--d:0.16s"><div class="stat-v">199</div><div class="stat-l">automated tests (backend + frontend)</div></div></div>
+    <div class="prose">
+<h2 class="r">The problem</h2>
 <p>Staff run community programs in places where the internet is unreliable or missing. They needed a simple way to record each session on a phone, without losing anything when the connection drops, and without paperwork piling up to be typed in later.</p>
 
-<h2>What I built</h2>
+<h2 class="r">What I built</h2>
 <ul>
   <li><strong>Login and permissions:</strong> JWT sign-in, bcrypt password hashing, and server-side access checks so staff and admins only see and change what they should.</li>
   <li><strong>Offline mode:</strong> records are saved to the phone (IndexedDB), the app shell is cached by a service worker, and everything syncs automatically when the connection comes back, with a clear status so staff know what's still pending.</li>
   <li><strong>No duplicates:</strong> each record gets its ID on the phone, so if the network drops halfway through sending, retrying can never create a second copy.</li>
 </ul>
 
-<h2>Running the team</h2>
+<h2 class="r">Running the team</h2>
 <p>As Scrum Master I ran the sprints in Jira and the merge requests in GitLab, and turned the client's feedback after each demo into the next sprint's work. We delivered 7 of the client's 8 requests in the second sprint.</p>
 
-<h2>What I learned</h2>
+<h2 class="r">What I learned</h2>
 <ul>
   <li>Designing for bad internet first changes everything: IDs, conflict handling, and how you tell the user what's happening.</li>
   <li>A real client's priorities are rarely the ones you guess. Short demo-and-feedback loops beat long specs.</li>
   <li>Keeping a team moving is its own skill: clear tickets, small merge requests, and fast reviews.</li>
 </ul>
-      <h2>Tech stack</h2>
-      <div class="chips"><span class="chip">FastAPI</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">IndexedDB</span><span class="chip">Service Workers</span><span class="chip">JWT</span></div>
+      <h2 class="r">Tech stack</h2>
+      <div class="chips r"><span class="chip">FastAPI</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">IndexedDB</span><span class="chip">Service Workers</span><span class="chip">JWT</span></div>
     </div>
-  </article>
-  <nav class="p-next" aria-label="More projects">
-    <a href="finio.html"><span class="label">← Previous</span>Finio</a>
-    <a href="sheetchat.html"><span class="label">Next →</span>SheetChat</a>
-  </nav>
+    <a class="next" href="sheetchat.html"><span class="k">Next project</span><span class="t">SheetChat<svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 20h76M58 2l18 18-18 18"/></svg></span></a>
+  </div>
 </main>
-<footer class="footer">
+<footer class="cta" id="contact">
   <div class="wrap">
-    <span>© 2026 Ammar Hannun · Sydney</span>
-    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a> · <a href="https://github.com/Ammarhannun" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener">LinkedIn</a></span>
+    <p class="cta-kicker r">Got a role, a project or an idea?</p>
+    <h2 class="r"><a href="mailto:aahannun@gmail.com">Let's <em>talk</em>.</a></h2>
+    <div class="btns r">
+      <a class="btn btn-ink" href="mailto:aahannun@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> aahannun@gmail.com</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.99 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0z"/></svg> LinkedIn</a>
+      <a class="btn btn-line" href="https://github.com/Ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
+    </div>
+    <div class="foot"><span>© 2026 Ammar Hannun</span><span>Sydney, Australia</span></div>
   </div>
 </footer>
 <script src="../site.js" defer></script>

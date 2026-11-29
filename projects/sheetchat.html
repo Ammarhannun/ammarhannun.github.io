@@ -12,38 +12,39 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="nav-name" href="../">Ammar Hannun</a>
+    <a class="logo" href="../">Ammar<span>.</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="../#projects">Projects</a>
+      <a href="../#work">Work</a>
       <a class="hide-sm" href="../#experience">Experience</a>
       <a class="hide-sm" href="../#about">About</a>
-      <a class="btn btn-sm" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="pill" href="../assets/Ammar_Hannun_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <a class="back" href="../#projects">← All projects</a>
-  <article>
-    <header class="p-head">
-      <div class="tags reveal"><span class="date">Sep 2026 – now</span></div>
-      <h1 class="reveal" style="--d:.06s">SheetChat</h1>
-      <p class="p-lead reveal" style="--d:.12s">Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.</p>
+<main class="page">
+  <div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <header class="p-hero">
+      <div class="p-meta"><span>Sep 2026 – now</span></div>
+      <h1><span class="line"><span style="animation-delay:0.0s">SheetChat</span></span></h1>
+      <p class="p-lead">Ask a question about a CSV in plain English and get a checked, reproducible answer, with the AI running entirely on your own computer.</p>
       
     </header>
-    <div class="media reveal"><video src="../assets/videos/sheetchat.mp4" poster="../assets/videos/sheetchat-poster.jpg" controls playsinline preload="none" aria-label="SheetChat demo video"></video></div>
-    <div class="stats"><div class="stat reveal" style="--d:0.00s"><div class="stat-value">0</div><div class="stat-label">wrong plans from the local AI on 16 test questions</div></div><div class="stat reveal" style="--d:0.06s"><div class="stat-value">~4.1 s</div><div class="stat-label">median reply, running on a laptop</div></div><div class="stat reveal" style="--d:0.12s"><div class="stat-value">0</div><div class="stat-label">rows of your data sent to the cloud</div></div></div>
-    <div class="prose reveal">
-<h2>The problem</h2>
+    <div class="media r"><video src="../assets/videos/sheetchat.mp4" poster="../assets/videos/sheetchat-poster.jpg" controls playsinline preload="none" aria-label="SheetChat demo video"></video></div>
+    <div class="stats"><div class="stat r" style="--d:0.00s"><div class="stat-v">0</div><div class="stat-l">wrong plans from the local AI on 16 test questions</div></div><div class="stat r" style="--d:0.08s"><div class="stat-v">~4.1 s</div><div class="stat-l">median reply, running on a laptop</div></div><div class="stat r" style="--d:0.16s"><div class="stat-v">0</div><div class="stat-l">rows of your data sent to the cloud</div></div></div>
+    <div class="prose">
+<h2 class="r">The problem</h2>
 <p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up. And for many teams cloud AI isn't even an option: 27% of organisations have banned generative AI at some point over privacy risks (Cisco, 2024).</p>
 
-<h2>How it works</h2>
+<h2 class="r">How it works</h2>
 <ol>
   <li>You ask a question, like "what's the average price by region?"</li>
   <li>The AI proposes a <strong>plan</strong>, not an answer.</li>
@@ -53,30 +54,33 @@
 </ol>
 <p class="callout">The AI never touches the numbers directly, so it can't make them up.</p>
 
-<h2>My part</h2>
+<h2 class="r">My part</h2>
 <p>I worked on the React interface (Simple and Advanced modes, follow-up questions, saved runs, charts and downloadable results, all designed for people who are new to data) and helped build the LLM planner and the validation that checks every plan before it runs.</p>
 
-<h2>Private by design</h2>
+<h2 class="r">Private by design</h2>
 <p>It runs a small local model (Qwen 2.5 3B through Ollama), so your data never leaves your computer.</p>
 
-<h2>Does it work?</h2>
+<h2 class="r">Does it work?</h2>
 <p>We tested it on 16 questions written in advance (8 direct, 8 follow-ups) against a rules-based baseline. The rules got 10 right and <strong>6 wrong</strong>. The local AI got 9 right, asked for clarification on the rest, and made <strong>zero wrong plans</strong>. For a tool people trust with their numbers, "I'm not sure" beats a confident wrong answer.</p>
 
-<h2>What I learned</h2>
+<h2 class="r">What I learned</h2>
 <p>How to make LLM output dependable by giving the model a narrow job and checking its work, and how much interface design matters for people who have never used a data tool.</p>
-      <h2>Tech stack</h2>
-      <div class="chips"><span class="chip">React</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Pydantic</span><span class="chip">Ollama</span><span class="chip">Qwen 2.5</span></div>
+      <h2 class="r">Tech stack</h2>
+      <div class="chips r"><span class="chip">React</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Pydantic</span><span class="chip">Ollama</span><span class="chip">Qwen 2.5</span></div>
     </div>
-  </article>
-  <nav class="p-next" aria-label="More projects">
-    <a href="galumali.html"><span class="label">← Previous</span>Galuma-li Community Hub</a>
-    <a href="breast-cancer.html"><span class="label">Next →</span>Breast Cancer Ultrasound Analysis</a>
-  </nav>
+    <a class="next" href="breast-cancer.html"><span class="k">Next project</span><span class="t">Breast Cancer Ultrasound Analysis<svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 20h76M58 2l18 18-18 18"/></svg></span></a>
+  </div>
 </main>
-<footer class="footer">
+<footer class="cta" id="contact">
   <div class="wrap">
-    <span>© 2026 Ammar Hannun · Sydney</span>
-    <span><a href="mailto:aahannun@gmail.com">aahannun@gmail.com</a> · <a href="https://github.com/Ammarhannun" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener">LinkedIn</a></span>
+    <p class="cta-kicker r">Got a role, a project or an idea?</p>
+    <h2 class="r"><a href="mailto:aahannun@gmail.com">Let's <em>talk</em>.</a></h2>
+    <div class="btns r">
+      <a class="btn btn-ink" href="mailto:aahannun@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> aahannun@gmail.com</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.99 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0z"/></svg> LinkedIn</a>
+      <a class="btn btn-line" href="https://github.com/Ammarhannun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
+    </div>
+    <div class="foot"><span>© 2026 Ammar Hannun</span><span>Sydney, Australia</span></div>
   </div>
 </footer>
 <script src="../site.js" defer></script>

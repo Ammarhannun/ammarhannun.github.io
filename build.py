@@ -15,6 +15,10 @@ SITE = {
               "from the model to the deployed product, and make their outputs dependable "
               "through validation and testing."),
     "meta": "<strong>AI &amp; Growth Intern at InsightWise</strong> · Sydney · Open to AI/ML roles",
+    "kicker": "AI &amp; Growth Intern at InsightWise · Sydney · Open to AI/ML roles",
+    "statement": ("I build AI apps end to end, from the model to the product people actually use, "
+                  "and I make them <em>dependable</em> with validation and testing. "
+                  "Most of my projects start with a small <em>frustration</em> and end with something that fixes it."),
     "email": "aahannun@gmail.com",
     "github": "https://github.com/Ammarhannun",
     "linkedin": "https://www.linkedin.com/in/ammarhannun",
@@ -349,11 +353,26 @@ ACHIEVEMENTS = [
     ("Career Essentials in Generative AI", "Microsoft and LinkedIn", "Feb 2026"),
 ]
 
-ABOUT = [
-    "I'm most interested in AI agents that do real work, computer vision for healthcare, and "
-    "understanding what models actually learn, not just how well they score.",
-    "I speak English and Arabic.",
-]
+ABOUT = {
+    "big": ("I'm Ammar, a Computer Science student at UNSW specialising in AI, based in Sydney. "
+            "I like building things people <em>actually use</em>, and making them look and feel good while I'm at it."),
+    "paras": [
+        "Most of my projects start with a small frustration. A bank statement I couldn't make sense of became Finio. "
+        "A spreadsheet nobody could question in plain English became SheetChat. I enjoy the whole journey: the model, "
+        "the backend, the interface, and the testing that makes it trustworthy.",
+        "Right now I'm most interested in AI agents that do real work, computer vision for healthcare, and understanding "
+        "what models actually learn rather than just how well they score.",
+        "I've lived and worked across Sydney, Amman and Saudi Arabia, and I'm happiest in teams where people are honest, "
+        "curious and kind.",
+        "Away from the keyboard you'll find me making art or in the kitchen. Both taught me the same thing coding does: "
+        "try something, look closely, adjust, and try again.",
+    ],
+    "traits": [
+        ("art", "I'm an artist", "Making art is how I switch off. It's also why I care so much about how the things I build look and feel."),
+        ("cook", "I'm a good cook", "I love cooking for people and experimenting with recipes. A kitchen is just debugging with better smells: taste, adjust, repeat."),
+        ("talk", "I speak two languages", "English and Arabic. Moving between cultures has made me a better listener and a clearer explainer."),
+    ],
+}
 
 # ---------------------------------------------------------------- icons
 GITHUB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>'
@@ -366,6 +385,16 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "%3Crect width='100' height='100' rx='22' fill='%2318181b'/%3E%3Ctext x='50' y='67' "
            "font-family='Inter,Arial,sans-serif' font-size='50' font-weight='700' text-anchor='middle' "
            "fill='white'%3EA%3C/text%3E%3C/svg%3E")
+
+
+NEXT_SVG = '<svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 20h76M58 2l18 18-18 18"/></svg>'
+
+DOODLE = ('<svg class="doodle" viewBox="0 0 760 520" aria-hidden="true"><path d="M30 330 C 110 120, 250 70, 330 190 '
+          'S 420 450, 530 330 S 660 70, 710 170 S 640 450, 500 410 S 300 230, 390 130 S 640 120, 735 270"/></svg>')
+
+ICON_ART = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C17 6 6 17 6 31c0 12 9 21 19 21 5 0 6-3 6-6 0-4 3-6 7-6h6c7 0 14-6 14-14C58 15 46 6 32 6Z"/><circle cx="20" cy="26" r="3.5"/><circle cx="31" cy="18" r="3.5"/><circle cx="43" cy="23" r="3.5"/></svg>'
+ICON_COOK = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h40v8c0 9-7 16-16 16h-8C15 54 8 47 8 38v-8Z"/><path d="M48 34h10"/><path d="M20 22c0-4 4-4 4-8M30 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg>'
+ICON_TALK = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24l-10 9v-9H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z"/><path d="M48 24h8a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v7l-9-7H36"/></svg>'
 
 
 def head(title, description, prefix=""):
@@ -383,11 +412,12 @@ def head(title, description, prefix=""):
   <link rel="icon" href="{FAVICON}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{prefix}styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 """
 
 
@@ -395,12 +425,12 @@ def nav(prefix=""):
     home = prefix or "./"
     return f"""<header class="nav">
   <div class="wrap">
-    <a class="nav-name" href="{home}">{SITE["name"]}</a>
+    <a class="logo" href="{home}">Ammar<span>.</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="{home}#projects">Projects</a>
+      <a href="{home}#work">Work</a>
       <a class="hide-sm" href="{home}#experience">Experience</a>
       <a class="hide-sm" href="{home}#about">About</a>
-      <a class="btn btn-sm" href="{prefix}{SITE["resume"]}" target="_blank" rel="noopener">Resume</a>
+      <a class="pill" href="{prefix}{SITE["resume"]}" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
@@ -408,10 +438,16 @@ def nav(prefix=""):
 
 
 def footer(prefix=""):
-    return f"""<footer class="footer">
+    return f"""<footer class="cta" id="contact">
   <div class="wrap">
-    <span>© 2026 {SITE["name"]} · Sydney</span>
-    <span><a href="mailto:{SITE["email"]}">{SITE["email"]}</a> · <a href="{SITE["github"]}" target="_blank" rel="noopener">GitHub</a> · <a href="{SITE["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></span>
+    <p class="cta-kicker r">Got a role, a project or an idea?</p>
+    <h2 class="r"><a href="mailto:{SITE["email"]}">Let's <em>talk</em>.</a></h2>
+    <div class="btns r">
+      <a class="btn btn-ink" href="mailto:{SITE["email"]}">{MAIL_SVG} {SITE["email"]}</a>
+      <a class="btn btn-line" href="{SITE["linkedin"]}" target="_blank" rel="noopener">{LINKEDIN_SVG} LinkedIn</a>
+      <a class="btn btn-line" href="{SITE["github"]}" target="_blank" rel="noopener">{GITHUB_SVG} GitHub</a>
+    </div>
+    <div class="foot"><span>© 2026 {SITE["name"]}</span><span>Sydney, Australia</span></div>
   </div>
 </footer>
 <script src="{prefix}site.js" defer></script>
@@ -420,11 +456,11 @@ def footer(prefix=""):
 """
 
 
-def status_tag(p):
+def badge(p):
     if p["status"] == "live":
-        return '<span class="tag tag-live">Live</span>'
+        return '<span class="badge live">Live</span>'
     if p["status"] == "client":
-        return '<span class="tag">Client project</span>'
+        return '<span class="badge">Client project</span>'
     return ""
 
 
@@ -434,125 +470,122 @@ def youtube_id(p):
 
 
 def thumb_src(p):
-    if p.get("thumb"):
-        return p["thumb"]
-    if p.get("poster"):
-        return p["poster"]
+    for key in ("thumb", "poster"):
+        if p.get(key):
+            return p[key]
     if p.get("gallery"):
         return p["gallery"][0][0]
     yt = youtube_id(p)
-    if yt:
-        return f"https://img.youtube.com/vi/{yt}/hqdefault.jpg"
-    return None
+    return f"https://img.youtube.com/vi/{yt}/hqdefault.jpg" if yt else None
 
 
-def card(p, featured=False, delay=0):
-    url = f"projects/{p['slug']}.html"
-    arrow = f'<span class="arrow">{ARROW_SVG}</span>'
-    body = f"""<div class="card-body">
-          {'<div>' + status_tag(p) + '</div>' if p["size"] == "small" and p["status"] else ''}
-          <span class="card-title">{escape(p["title"])}{arrow}</span>
-          <span class="card-desc">{escape(p["card"])}</span>
-          <span class="card-tech">{escape(p["card_tech"])}</span>
-        </div>"""
-    if p["size"] == "small":
-        return f'      <a class="card card-small reveal" style="--d:{delay}s" href="{url}">\n        {body}\n      </a>'
+def stack_card(i, p):
     src = thumb_src(p)
-    media = (f'<img src="{src}" alt="" loading="lazy">' if src else
-             f'<div class="thumb" aria-hidden="true"><span class="circle">{PLAY_SVG}</span>Demo coming soon</div>')
-    play = f'<span class="play" aria-hidden="true">{PLAY_SVG}</span>' if p.get("video") else ""
-    cls = "card card-big card-featured" if featured else "card card-big"
-    return f"""      <a class="{cls} reveal" style="--d:{delay}s" href="{url}">
-        <div class="card-media">{media}{status_tag(p)}{play}</div>
-        {body}
-      </a>"""
+    media = f'<img src="{src}" alt="" loading="lazy">' if src else '<span class="soon">Demo coming soon</span>'
+    return f"""      <div class="stack-item" style="--i:{i}">
+        <a class="pcard" href="projects/{p['slug']}.html">
+          <div class="pcard-text">
+            <div class="pcard-top"><span>{i + 1:02d} / {p["date"]}</span>{badge(p)}</div>
+            <h3>{escape(p["title"].split(":")[0])}</h3>
+            <p>{escape(p["card"])}</p>
+            <span class="tech">{escape(p["card_tech"])}</span>
+            <span class="go"><span class="circle">{ARROW_SVG}</span> View project</span>
+          </div>
+          <div class="pcard-media">{media}</div>
+        </a>
+      </div>"""
 
 
-def rows(items):
-    return "\n".join(
-        f"""        <div class="row">
-          <div><div class="row-title">{title}</div><div class="row-sub">{sub}</div></div>
-          <div class="row-date">{date}</div>
-        </div>""" for title, sub, date in items)
-
-
-def timeline(items):
-    out = []
-    for i, (title, desc, date) in enumerate(items):
-        role, _, org = title.partition(" · ")
-        out.append(f"""      <div class="t-item reveal" style="--d:{i * 0.06:.2f}s">
-        <div class="t-date">{date}</div>
-        <div><div class="t-title">{role} <span class="t-org">· {org}</span></div><p class="t-desc">{desc}</p></div>
-      </div>""")
-    return "\n".join(out)
+def li_rows(items):
+    return "\n".join(f"""        <div class="li r"><div><div class="li-t">{t}</div><div class="li-s">{s}</div></div><div class="li-d">{d}</div></div>"""
+                     for t, s, d in items)
 
 
 def build_index():
     bigs = [p for p in PROJECTS if p["size"] == "big"]
-    big = "\n".join(card(p, featured=(i == 0), delay=(0 if i == 0 else (i - 1) % 2 * 0.08)) for i, p in enumerate(bigs))
-    small = "\n".join(card(p, delay=i * 0.08) for i, p in enumerate(p for p in PROJECTS if p["size"] == "small"))
-    more = " · ".join(
-        f'<a href="{u}" target="_blank" rel="noopener">{escape(t)}</a>' if u else escape(t)
-        for t, u in MORE)
-    about = "\n".join(f'    <p class="about reveal">{escape(a)}</p>' for a in ABOUT)
-    html = head(f'{SITE["name"]} · AI Engineer',
-                "Ammar Hannun builds complete AI apps, from the model to the deployed product.")
+    smalls = [p for p in PROJECTS if p["size"] == "small"]
+    stack = "\n".join(stack_card(i, p) for i, p in enumerate(bigs))
+    lst = "\n".join(
+        f'      <a class="r" href="projects/{p["slug"]}.html"><span class="n">{len(bigs) + i + 1:02d}</span><span class="t">{escape(p["title"])}</span><span class="d">{escape(p["card"])}</span></a>'
+        for i, p in enumerate(smalls))
+    more = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{escape(t)}</a>' if u else escape(t) for t, u in MORE)
+    tl = "\n".join(
+        f"""      <div class="tl-item"><div class="tl-date">{d}</div><div><div class="tl-role">{t.partition(" · ")[0]} <span class="tl-org">at {t.partition(" · ")[2]}</span></div><p class="tl-desc">{desc}</p></div></div>"""
+        for t, desc, d in EXPERIENCE)
+    cols = "\n".join(f"      <p>{x}</p>" for x in ABOUT["paras"])
+    icons = {"art": ICON_ART, "cook": ICON_COOK, "talk": ICON_TALK}
+    traits = "\n".join(
+        f'      <div class="trait r" style="--d:{k * 0.1:.1f}s">{icons[ic]}<h3>{escape(h)}</h3><p>{escape(tx)}</p></div>'
+        for k, (ic, h, tx) in enumerate(ABOUT["traits"]))
+
+    html = head(f'{SITE["name"]} · AI Engineer', "Ammar Hannun builds complete AI apps, from the model to the deployed product.")
     html += nav()
     html += f"""<main>
 <section class="hero">
+  {DOODLE}
   <div class="wrap">
-    <span class="hero-eyebrow reveal"><span class="dot"></span>{SITE["meta"]}</span>
-    <h1 class="reveal" style="--d:.08s">Hi, I'm <span class="grad">{SITE["name"].split()[0]}</span>.<br>I build AI that ships.</h1>
-    <p class="hero-lead reveal" style="--d:.16s">{escape(SITE["intro"])}</p>
-    <div class="btns reveal" style="--d:.24s">
-      <a class="btn btn-primary" href="mailto:{SITE["email"]}">{MAIL_SVG} Email me</a>
-      <a class="btn" href="{SITE["github"]}" target="_blank" rel="noopener">{GITHUB_SVG} GitHub</a>
-      <a class="btn" href="{SITE["linkedin"]}" target="_blank" rel="noopener">{LINKEDIN_SVG} LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head reveal"><h2 class="section-title">Projects</h2><span class="section-note">Click any project for the full story</span></div>
-    <div class="cards">
-{big}
-    </div>
-    <div class="cards cards-small">
-{small}
-    </div>
-    <p class="more reveal"><span>Also built:</span> {more}</p>
-  </div>
-</section>
-
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="section-head reveal"><h2 class="section-title">Experience</h2></div>
-    <div class="timeline">
-{timeline(EXPERIENCE)}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="education">
-  <div class="wrap">
-    <div class="split">
-      <div class="panel reveal">
-        <h3>Education</h3>
-{rows(EDUCATION)}
-      </div>
-      <div class="panel reveal" style="--d:.08s">
-        <h3>Achievements and certificates</h3>
-{rows(ACHIEVEMENTS)}
+    <p class="hero-kicker"><span class="dot"></span>{SITE["kicker"]}</p>
+    <h1><span class="line"><span>Ammar</span></span><span class="line"><span>Hannun<span class="accent-dot">.</span></span></span></h1>
+    <div class="hero-sub">
+      <p>{escape(SITE["intro"])}</p>
+      <div class="btns">
+        <a class="btn btn-ink" href="#work">See my work {ARROW_SVG}</a>
+        <a class="btn btn-line" href="mailto:{SITE["email"]}">Get in touch</a>
       </div>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true">scroll<i></i></div>
 </section>
 
-<section class="section" id="about">
+<section class="statement" aria-label="What I do">
+  <div class="sticky"><div class="wrap"><p>{SITE["statement"]}</p></div></div>
+</section>
+
+<section class="sec" id="work">
   <div class="wrap">
-    <div class="section-head reveal"><h2 class="section-title">About</h2></div>
-{about}
+    <div class="sec-head r"><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS)} projects<br>click any for the full story</div></div>
+    <div class="stack">
+{stack}
+    </div>
+    <div class="list">
+{lst}
+    </div>
+    <p class="also r">Also built: {more}</p>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head r"><h2>Experience</h2><div class="meta">where I've worked</div></div>
+    <div class="tl"><div class="tl-fill"></div>
+{tl}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head r"><h2>About <em>me</em></h2><div class="meta">the person behind the code</div></div>
+    <p class="about-big r">{ABOUT["big"]}</p>
+    <div class="about-cols r">
+{cols}
+    </div>
+    <div class="traits">
+{traits}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h3 class="r">Education</h3>
+{li_rows(EDUCATION)}
+    </div>
+    <div>
+      <h3 class="r">Achievements and certificates</h3>
+{li_rows(ACHIEVEMENTS)}
+    </div>
   </div>
 </section>
 </main>
@@ -564,72 +597,68 @@ def build_index():
 def media_block(p):
     yt = youtube_id(p)
     if yt:
-        return (f'<div class="media reveal"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" '
-                f'title="{escape(p["title"])} demo video" loading="lazy" allowfullscreen '
-                f'allow="encrypted-media; picture-in-picture"></iframe></div>')
+        return (f'<div class="media r"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" title="{escape(p["title"])} demo video" '
+                f'loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
         poster = f' poster="../{p["poster"]}"' if p.get("poster") else ""
-        return (f'<div class="media reveal"><video src="../{p["video"]}"{poster} controls playsinline '
-                f'preload="none" aria-label="{escape(p["title"])} demo video"></video></div>')
+        return (f'<div class="media r"><video src="../{p["video"]}"{poster} controls playsinline preload="none" '
+                f'aria-label="{escape(p["title"])} demo video"></video></div>')
     if p.get("gallery"):
-        shots = p["gallery"]
-        cols = " cols-1" if len(shots) == 1 else ""
-        figs = "\n".join(
-            f'      <figure class="shot reveal" style="--d:{i % 2 * 0.08}s"><img src="../{src}" alt="{escape(cap)}" loading="lazy"><figcaption>{escape(cap)}</figcaption></figure>'
-            for i, (src, cap) in enumerate(shots))
-        return f'<div class="gallery{cols}">\n{figs}\n    </div>'
+        figs = "\n".join(f'      <figure class="shot r"><img src="../{s}" alt="{escape(c)}" loading="lazy"><figcaption>{escape(c)}</figcaption></figure>'
+                         for s, c in p["gallery"])
+        return f'<div class="gallery">\n{figs}\n    </div>'
     if p.get("image"):
-        src, alt = p["image"]
-        return f'<div class="media media-img reveal"><img src="../{src}" alt="{escape(alt)}"></div>'
-    return (f'<div class="media media-soon reveal"><span class="circle">{PLAY_SVG}</span>'
-            f'Demo video coming soon</div>')
+        s, a = p["image"]
+        return f'<div class="media media-img r"><img src="../{s}" alt="{escape(a)}"></div>'
+    return '<div class="media media-soon r">Demo coming soon</div>'
+
+
+def title_lines(title):
+    head_, sep, rest = title.partition(": ")
+    parts = [head_] + ([rest] if sep else [])
+    return "".join(f'<span class="line"><span style="animation-delay:{k * .1:.1f}s">{escape(x)}</span></span>' for k, x in enumerate(parts))
 
 
 def build_project(i, p):
-    tags = status_tag(p)
-    if p.get("role"):
-        tags += f'<span class="tag">{escape(p["role"])}</span>'
     links = "".join(
-        f'<a class="btn{" btn-primary" if primary else ""}" href="{href}" target="_blank" rel="noopener">'
+        f'<a class="btn {"btn-ink" if primary else "btn-line"}" href="{href}" target="_blank" rel="noopener">'
         f'{GITHUB_SVG if "github.com" in href else ""}{escape(label)}{"" if "github.com" in href else " " + ARROW_SVG}</a>'
         for label, href, primary in p["links"])
-    stats = "".join(
-        f'<div class="stat reveal" style="--d:{k * 0.06:.2f}s"><div class="stat-value">{escape(v)}</div><div class="stat-label">{escape(l)}</div></div>'
-        for k, (v, l) in enumerate(p["stats"]))
+    meta = badge(p) + (f'<span class="badge">{escape(p["role"])}</span>' if p.get("role") else "") + f'<span>{escape(p["date"])}</span>'
+    stats = "".join(f'<div class="stat r" style="--d:{k * .08:.2f}s"><div class="stat-v">{escape(v)}</div><div class="stat-l">{escape(l)}</div></div>'
+                    for k, (v, l) in enumerate(p["stats"]))
     tech = "".join(f'<span class="chip">{escape(t)}</span>' for t in p["tech"])
-    prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
+    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+    body = p["body"].strip().replace("<h2>", '<h2 class="r">')
 
     html = head(f'{p["title"]} · {SITE["name"]}', p["lead"], prefix="../")
     html += nav(prefix="../")
-    html += f"""<main class="wrap">
-  <a class="back" href="../#projects">← All projects</a>
-  <article>
-    <header class="p-head">
-      <div class="tags reveal">{tags}<span class="date">{escape(p["date"])}</span></div>
-      <h1 class="reveal" style="--d:.06s">{escape(p["title"])}</h1>
-      <p class="p-lead reveal" style="--d:.12s">{escape(p["lead"])}</p>
-      {f'<div class="btns reveal" style="--d:.18s">{links}</div>' if links else ''}
+    html += f"""<main class="page">
+  <div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <header class="p-hero">
+      <div class="p-meta">{meta}</div>
+      <h1>{title_lines(p["title"])}</h1>
+      <p class="p-lead">{escape(p["lead"])}</p>
+      {f'<div class="btns">{links}</div>' if links else ''}
     </header>
     {media_block(p)}
     {f'<div class="stats">{stats}</div>' if stats else ''}
-    <div class="prose reveal">
-{p["body"].strip()}
-      <h2>Tech stack</h2>
-      <div class="chips">{tech}</div>
+    <div class="prose">
+{body}
+      <h2 class="r">Tech stack</h2>
+      <div class="chips r">{tech}</div>
     </div>
-  </article>
-  <nav class="p-next" aria-label="More projects">
-    <a href="{prev_p['slug']}.html"><span class="label">← Previous</span>{escape(prev_p["title"])}</a>
-    <a href="{next_p['slug']}.html"><span class="label">Next →</span>{escape(next_p["title"])}</a>
-  </nav>
+    <a class="next" href="{nxt['slug']}.html"><span class="k">Next project</span><span class="t">{escape(nxt["title"].split(":")[0])}{NEXT_SVG}</span></a>
+  </div>
 </main>
 """
     html += footer(prefix="../")
-    (ROOT / "projects").mkdir(exist_ok=True)
     (ROOT / "projects" / f'{p["slug"]}.html').write_text(html)
 
 
 if __name__ == "__main__":
+    (ROOT / "projects").mkdir(exist_ok=True)
     build_index()
     for i, p in enumerate(PROJECTS):
         build_project(i, p)
