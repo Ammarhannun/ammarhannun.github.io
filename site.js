@@ -84,6 +84,24 @@
   window.addEventListener('resize', onScroll);
   frame();
 
+  // ---- homepage cards play their demo video while on screen ----
+  var vids = document.querySelectorAll('.card-video');
+  if (vids.length && 'IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; }
+          var p = v.play();
+          if (p && p.then) p.then(function () { v.classList.add('playing'); }).catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
   // ---- light / dark toggle (remembers the choice) ----
   var themeBtn = document.querySelector('.theme-btn');
   if (themeBtn) {

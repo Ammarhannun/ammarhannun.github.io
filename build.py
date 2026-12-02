@@ -98,6 +98,8 @@ PROJECTS = [
         "lead": ("A mobile app that lets staff at a community organisation in regional NSW record "
                  "each program session, even with no internet connection."),
         "links": [],
+        "video": "assets/videos/galumali.mp4",
+        "poster": "assets/videos/galumali-poster.jpg",
         "gallery": [("assets/projects/galumali/home.jpg", "Home: pick what you ran today, most-used programs first"),
                     ("assets/projects/galumali/form.jpg", "Recording a session: program, activity, times and place"),
                     ("assets/projects/galumali/attendance.jpg", "Attendance split by adults and children, totals worked out for you"),
@@ -185,6 +187,8 @@ PROJECTS = [
                  "tumour outlined, computed in your browser so the image never leaves your device."),
         "links": [("Try it live", "https://huggingface.co/spaces/AmmarHannun/breast-ultrasound-analyser", True),
                   ("GitHub", "https://github.com/Ammarhannun/breast-cancer-classification-segmentation", False)],
+        "video": "assets/videos/breast-cancer.mp4",
+        "poster": "assets/videos/breast-cancer-poster.jpg",
         "gallery": [("assets/projects/breast-cancer/malignant.jpg", "A malignant scan: flagged at 100%, with the lesion outlined in red"),
                     ("assets/projects/breast-cancer/benign.jpg", "A benign scan: 86% benign, with the whole mass outlined")],
         "stats": [("84.6%", "test accuracy"),
@@ -225,8 +229,8 @@ PROJECTS = [
         "lead": ("xRFM is a newer feature-learning kernel method. I tested whether it can compete with "
                  "the go-to tree models on five real tabular datasets."),
         "links": [("GitHub", "https://github.com/Ammarhannun/Machine-Learning-Benchmarking-Project", True)],
-        "thumb": "assets/projects/ml-benchmarking/chart2.png",
-        "image": ("assets/projects/ml-benchmarking/chart2.png", "Test AUC as the training set grows (e-commerce)"),
+        "video": "assets/videos/ml-benchmarking.mp4",
+        "poster": "assets/videos/ml-benchmarking-poster.jpg",
         "stats": [("3 × 5", "models × datasets"),
                   ("4", "feature-importance methods compared"),
                   ("36×", "faster training for xRFM on one dataset")],
@@ -434,7 +438,11 @@ def thumb_src(p):
 
 def stack_card(i, p):
     src = thumb_src(p)
-    media = f'<img src="{src}" alt="" decoding="async">' if src else '<span class="soon">Demo coming soon</span>'
+    if isinstance(p.get("video"), str):
+        media = (f'<img src="{src}" alt="" decoding="async">'
+                 f'<video class="card-video" data-src="{p["video"]}" muted loop playsinline preload="none" aria-hidden="true"></video>')
+    else:
+        media = f'<img src="{src}" alt="" decoding="async">' if src else '<span class="soon">Demo coming soon</span>'
     return f"""      <div class="stack-item" style="--i:{i}">
         <a class="pcard" href="projects/{p['slug']}.html">
           <div class="pcard-text">
@@ -552,8 +560,13 @@ def media_block(p):
                 f'loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
         poster = f' poster="../{p["poster"]}"' if p.get("poster") else ""
-        return (f'<div class="media r"><video src="../{p["video"]}"{poster} controls playsinline preload="none" '
-                f'aria-label="{escape(p["title"])} demo video"></video></div>')
+        vid = (f'<div class="media r"><video src="../{p["video"]}"{poster} controls playsinline preload="metadata" '
+               f'aria-label="{escape(p["title"])} demo video"></video></div>')
+        if p.get("gallery"):
+            figs = "\n".join(f'      <figure class="shot r"><img src="../{s}" alt="{escape(c)}" loading="lazy"><figcaption>{escape(c)}</figcaption></figure>'
+                             for s, c in p["gallery"])
+            vid += f'\n    <div class="gallery">\n{figs}\n    </div>'
+        return vid
     if p.get("gallery"):
         figs = "\n".join(f'      <figure class="shot r"><img src="../{s}" alt="{escape(c)}" loading="lazy"><figcaption>{escape(c)}</figcaption></figure>'
                          for s, c in p["gallery"])
