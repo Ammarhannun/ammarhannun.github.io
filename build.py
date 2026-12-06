@@ -97,7 +97,7 @@ PROJECTS = [
         "role": "Scrum Master",
         "lead": ("A mobile app that lets staff at a community organisation in regional NSW record "
                  "each program session, even with no internet connection."),
-        "links": [],
+        "links": [("GitHub", "https://github.com/Ammarhannun/Galuma-li-Community-Hub", True)],
         "video": "assets/videos/galumali.mp4",
         "poster": "assets/videos/galumali-poster.jpg",
         "gallery": [("assets/projects/galumali/home.jpg", "Home: pick what you ran today, most-used programs first"),
@@ -141,7 +141,7 @@ PROJECTS = [
         "date": "Sep 2026 – now",
         "lead": ("Ask a question about a CSV in plain English and get a checked, reproducible answer, "
                  "with the AI running entirely on your own computer."),
-        "links": [],
+        "links": [("GitHub", "https://github.com/Ammarhannun/SheetChat", True)],
         "video": "assets/videos/sheetchat.mp4",
         "poster": "assets/videos/sheetchat-poster.jpg",
         "stats": [("0", "wrong plans from the local AI on 16 test questions"),
@@ -262,6 +262,206 @@ PROJECTS = [
 <p>Headline accuracy is only part of the story. Training cost, inference speed and whether you can explain the model often decide which one you'd actually ship, and the answer changes from dataset to dataset.</p>
 """,
         "tech": ["Python", "scikit-learn", "XGBoost", "xRFM", "pandas", "matplotlib"],
+    },
+]
+
+# Smaller projects: each gets a small box on the homepage and its own page (no video).
+MINI_PROJECTS = [
+    {
+        "slug": "inaturalist", "size": "mini", "icon": "leaf", "status": None,
+        "title": "iNaturalist Species Classifier",
+        "card": "Telling 500+ species apart from photos",
+        "card_tech": "PyTorch · OpenCV · scikit-learn",
+        "date": "2026",
+        "lead": ("Fine-grained image classification on the iNaturalist 2021 dataset: telling apart hundreds of "
+                 "species that often look almost identical."),
+        "links": [], "stats": [("500+", "species"), ("2", "complete approaches compared")],
+        "body": """
+<h2>The challenge</h2>
+<p>Fine-grained classification is hard because the differences between classes are tiny (two beetles, two birds) while photos of the same species vary a lot in lighting, angle and background. Each species had only a few dozen training images.</p>
+
+<h2>Two approaches, side by side</h2>
+<ul>
+  <li><strong>Traditional computer vision:</strong> hand-crafted features (SIFT keypoints grouped into a bag of visual words) fed to a classical classifier such as an SVM.</li>
+  <li><strong>Deep learning:</strong> convolutional networks trained from scratch, and the same networks fine-tuned from ImageNet weights.</li>
+</ul>
+<p>Comparing them shows how much pre-trained features matter when you have very little data per class.</p>
+
+<h2>What I learned</h2>
+<p>How to set up a fair comparison (same splits, same test set), why transfer learning dominates on small fine-grained datasets, and how to dig into a confusion matrix to see which species get mixed up and why.</p>
+""",
+        "tech": ["Python", "PyTorch", "torchvision", "OpenCV", "scikit-learn"],
+    },
+    {
+        "slug": "aura", "size": "mini", "icon": "trophy", "status": None,
+        "title": "AURA",
+        "card": "Campus social app, 3rd place at a hackathon",
+        "card_tech": "A1Zap · LLM prompting",
+        "date": "2026",
+        "lead": "A campus social app built at the Debugged Hackathon, where it placed 3rd.",
+        "links": [], "stats": [("3rd", "place, Debugged Hackathon"), ("4", "people on the team")],
+        "body": """
+<h2>What it is</h2>
+<p>AURA is a campus social app. We took it from an idea to a working demo within the hackathon.</p>
+
+<h2>How we built it</h2>
+<p>We used A1Zap and iterative prompting to go from a rough idea to a working product quickly, testing each version, tightening the prompts, and cutting anything that didn't make the demo better.</p>
+
+<h2>What I learned</h2>
+<p>How to scope ruthlessly under a deadline, split work across a small team, and pitch a product clearly to judges.</p>
+""",
+        "tech": ["A1Zap", "Prompt engineering", "Rapid prototyping"],
+    },
+    {
+        "slug": "2know", "size": "mini", "icon": "people", "status": None,
+        "title": "2Know",
+        "card": "Shared money app for older couples. Know together, worry less",
+        "card_tech": "React · TypeScript · Tailwind",
+        "date": "2026",
+        "lead": ("A venture concept and working prototype that helps older couples both understand their household "
+                 "finances, so nothing is lost if one partner can't manage them anymore."),
+        "links": [], "stats": [("3 of 3", "couples we interviewed had one partner running all the money")],
+        "body": """
+<h2>The problem</h2>
+<p>In many older households one partner handles all the money and the other has little visibility. That becomes a crisis if the first partner gets sick or passes away, and it makes scams easier to miss.</p>
+
+<h2>The idea</h2>
+<p>2Know isn't a budgeting app. Every bill, account and document gets a "both know" status, which adds up to a <strong>Together Score</strong>: how much of the household's finances both partners understand. It also builds a handover pack. It never stores passwords or PINs, only where to find things, so handover works by knowledge rather than access.</p>
+
+<h2>My part</h2>
+<p>I was the tech lead: I built the clickable prototype in React and TypeScript with plain-language screens designed for people aged 65 to 74.</p>
+""",
+        "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "Product design"],
+    },
+    {
+        "slug": "hidden-units", "size": "mini", "icon": "neuron", "status": None,
+        "title": "Characters & Hidden Unit Dynamics",
+        "card": "What do different neural networks actually learn?",
+        "card_tech": "PyTorch · CNN · LSTM",
+        "date": "2025",
+        "lead": ("Five neural network architectures built in PyTorch, compared on character recognition and "
+                 "sequence prediction, looking inside at what their hidden units learn."),
+        "links": [], "stats": [("5", "architectures: Linear, MLP, CNN, SRN, LSTM")],
+        "body": """
+<h2>What I built</h2>
+<ul>
+  <li><strong>Character recognition:</strong> a linear model, a multi-layer perceptron and a CNN, compared on accuracy and parameter count.</li>
+  <li><strong>Sequence prediction:</strong> a simple recurrent network (SRN) and an LSTM learning to predict the next symbol in a sequence.</li>
+</ul>
+
+<h2>Looking inside the models</h2>
+<p>Beyond accuracy, I visualised hidden-unit activations to see how each network represents what it has learned, for example how a recurrent network's hidden state tracks its position in a sequence.</p>
+
+<h2>What I learned</h2>
+<p>That architecture choices show up directly in what a model can represent, and that looking at hidden states is one of the best ways to understand why a model succeeds or fails.</p>
+""",
+        "tech": ["Python", "PyTorch", "CNN", "SRN", "LSTM", "matplotlib"],
+    },
+    {
+        "slug": "toohak", "size": "mini", "icon": "quiz", "status": None,
+        "title": "Toohak",
+        "card": "Backend for a live multiplayer quiz game",
+        "card_tech": "TypeScript · Node.js · REST",
+        "date": "Sep – Nov 2024",
+        "lead": "The backend for a live, Kahoot-style quiz platform: accounts, quizzes, game sessions and player tracking.",
+        "links": [("GitHub", "https://github.com/Ammarhannun/toohak-backend", True)], "stats": [],
+        "body": """
+<h2>What it does</h2>
+<ul>
+  <li><strong>Accounts and sessions:</strong> registration, login and token-based sessions.</li>
+  <li><strong>Quiz management:</strong> create, edit and organise quizzes and questions through a REST API.</li>
+  <li><strong>Live games:</strong> start a session, let players join and track their answers and scores.</li>
+  <li><strong>Clear errors:</strong> consistent error responses and status codes for every endpoint.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>A modular TypeScript and Node.js service with persistent storage and unit tests for the core functionality, built in a team using Git branches and merge requests.</p>
+""",
+        "tech": ["TypeScript", "Node.js", "REST APIs", "Unit testing"],
+    },
+    {
+        "slug": "dungeonmania", "size": "mini", "icon": "sword", "status": None,
+        "title": "DungeonMania",
+        "card": "Dungeon-crawler game engine, refactored with design patterns",
+        "card_tech": "Java · OOP · JUnit",
+        "date": "Jul – Aug 2025",
+        "lead": ("A Java dungeon-crawler engine with movement, enemies, battles, crafting and goals, refactored to "
+                 "follow SOLID principles and design patterns."),
+        "links": [("GitHub", "https://github.com/Ammarhannun/dnd-campaign-toolkit", True)], "stats": [],
+        "body": """
+<h2>What it does</h2>
+<p>Players move through a dungeon, fight enemies, pick up and craft items (swords, shields, potions) and complete goals. Enemies each have their own movement behaviour.</p>
+
+<h2>Design patterns in practice</h2>
+<ul>
+  <li><strong>Strategy</strong> for enemy movement, so new behaviours plug in without touching the enemies.</li>
+  <li><strong>Factory</strong> for creating every entity in the dungeon.</li>
+  <li><strong>Composite</strong> for goals, so "collect treasure AND reach the exit" is just goals made of goals.</li>
+</ul>
+<p>I also designed a new slime enemy system (blue, green and red slimes) with thorough JUnit tests.</p>
+""",
+        "tech": ["Java", "OOP", "SOLID", "Design patterns", "JUnit"],
+    },
+    {
+        "slug": "train-simulator", "size": "mini", "icon": "train", "status": None,
+        "title": "Train Network Simulator",
+        "card": "Passengers, cargo and perishable goods on a rail network",
+        "card_tech": "Java · OOP · JUnit",
+        "date": "Jun – Jul 2025",
+        "lead": "A Java simulation of trains moving passengers and cargo across a network of stations and tracks.",
+        "links": [("GitHub", "https://github.com/Ammarhannun/train-network-simulator", True)], "stats": [],
+        "body": """
+<h2>What it models</h2>
+<ul>
+  <li><strong>Trains:</strong> passenger, cargo and bullet trains, with speed that drops as cargo weight goes up.</li>
+  <li><strong>Cargo:</strong> including perishable goods that must arrive before they expire.</li>
+  <li><strong>Stations and tracks:</strong> central, cargo, depot and passenger stations joined by configurable tracks.</li>
+  <li><strong>Routes:</strong> invalid routes are detected and rejected with clear exceptions.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>Object-oriented design with a single controller managing the simulation, response objects for querying state, and JUnit tests throughout.</p>
+""",
+        "tech": ["Java", "OOP", "Inheritance", "Exceptions", "JUnit"],
+    },
+    {
+        "slug": "huffman", "size": "mini", "icon": "zip", "status": None,
+        "title": "Huffman Compression",
+        "card": "Lossless file compression, built from scratch in C",
+        "card_tech": "C · Trees · Priority queue",
+        "date": "2025",
+        "lead": "A lossless compressor written in C that shrinks files by giving common characters shorter codes.",
+        "links": [], "stats": [],
+        "body": """
+<h2>How it works</h2>
+<ol>
+  <li>Count how often each character appears.</li>
+  <li>Build a Huffman tree with a priority queue, always merging the two rarest nodes.</li>
+  <li>Walk the tree to give every character a binary code: frequent characters get short codes.</li>
+  <li>Write the encoded bits to the output, and reverse the process to decode.</li>
+</ol>
+
+<h2>What I learned</h2>
+<p>Working at the level of individual bits, managing memory by hand in C, and why a greedy algorithm happens to give the optimal prefix code here.</p>
+""",
+        "tech": ["C", "Binary trees", "Priority queue", "Bit manipulation"],
+    },
+    {
+        "slug": "route-planning", "size": "mini", "icon": "route", "status": None,
+        "title": "Graph Route Planning",
+        "card": "Finding routes through a network with graph search",
+        "card_tech": "C · Graphs · Graph search",
+        "date": "2025",
+        "lead": "A route planner that models places and connections as a graph and searches it to find the best way between two points.",
+        "links": [], "stats": [],
+        "body": """
+<h2>How it works</h2>
+<p>Locations become vertices and the links between them become edges. Graph search then finds a route between any two points.</p>
+
+<h2>What I learned</h2>
+<p>How to represent a real network as a graph, and how graph search algorithms explore it efficiently.</p>
+""",
+        "tech": ["C", "Graphs", "Graph search", "Algorithms"],
     },
 ]
 
@@ -461,6 +661,28 @@ def li_rows(items):
     return "\n".join(f"""        <div class="li r"><div><div class="li-t">{t}</div><div class="li-s">{s}</div></div><div class="li-d">{d}</div></div>"""
                      for t, s, d in items)
 
+MINI_ICONS = {
+    "leaf": '<path d="M5 19c0-8 5-14 15-15 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>',
+    "trophy": '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>',
+    "people": '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 5.5 2 5.5 5"/>',
+    "neuron": '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.8l3.3 4.2M7 17.2l3.3-4.2M14 12h3"/>',
+    "quiz": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7M12 16.5v.1"/>',
+    "sword": '<path d="M14 4h6v6L9 21l-3-3L17 7"/><path d="M5 14l5 5M3 21l3-3"/>',
+    "train": '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 13.5v.1M15 13.5v.1M8 16l-2 4M16 16l2 4"/>',
+    "zip": '<path d="M6 3h9l4 4v14H6z"/><path d="M11 6h1M11 9h1M11 12h1M10.5 15h2v3h-2z"/>',
+    "route": '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+}
+
+
+def mini_card(i, p):
+    icon = MINI_ICONS.get(p.get("icon"), MINI_ICONS["leaf"])
+    return f"""      <a class="mini r" style="--d:{(i % 3) * 0.08:.2f}s" href="projects/{p['slug']}.html">
+        <span class="mini-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span>
+        <span class="mini-title">{escape(p["title"])}</span>
+        <span class="mini-desc">{escape(p["card"])}</span>
+        <span class="mini-foot"><span>{escape(p["card_tech"])}</span><span class="mini-go">{ARROW_SVG}</span></span>
+      </a>"""
+
 
 def build_index():
     bigs = [p for p in PROJECTS if p["size"] == "big"]
@@ -469,6 +691,7 @@ def build_index():
     lst = "\n".join(
         f'      <a class="r" href="projects/{p["slug"]}.html"><span class="n">{len(bigs) + i + 1:02d}</span><span class="t">{escape(p["title"])}</span><span class="d">{escape(p["card"])}</span></a>'
         for i, p in enumerate(smalls))
+    minis = "\n".join(mini_card(i, p) for i, p in enumerate(MINI_PROJECTS))
     more = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{escape(t)}</a>' if u else escape(t) for t, u in MORE)
     tl = "\n".join(
         f"""      <div class="tl-item"><div class="tl-date">{d}</div><div><div class="tl-role">{t.partition(" · ")[0]} <span class="tl-org">at {t.partition(" · ")[2]}</span></div><p class="tl-desc">{desc}</p></div></div>"""
@@ -504,12 +727,14 @@ def build_index():
 
 <section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head r"><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS)} projects<br>click any for the full story</div></div>
+    <div class="sec-head r"><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS) + len(MINI_PROJECTS)} projects<br>click any for the full story</div></div>
     <div class="stack">
 {stack}
     </div>
-{f'    <div class="list">{chr(10)}{lst}{chr(10)}    </div>' if smalls else ''}
-    <p class="also r" style="margin-top:56px">Also built: {more}</p>
+    <div class="minis-head r"><h3>More projects</h3><span>{len(MINI_PROJECTS)} more, each with its own page</span></div>
+    <div class="minis">
+{minis}
+    </div>
   </div>
 </section>
 
@@ -592,7 +817,8 @@ def build_project(i, p):
     stats = "".join(f'<div class="stat r" style="--d:{k * .08:.2f}s"><div class="stat-v">{escape(v)}</div><div class="stat-l">{escape(l)}</div></div>'
                     for k, (v, l) in enumerate(p["stats"]))
     tech = "".join(f'<span class="chip">{escape(t)}</span>' for t in p["tech"])
-    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+    ALL = PROJECTS + MINI_PROJECTS
+    nxt = ALL[(i + 1) % len(ALL)]
     body = p["body"].strip().replace("<h2>", '<h2 class="r">')
 
     html = head(f'{p["title"]} · {SITE["name"]}', p["lead"], prefix="../")
@@ -606,7 +832,7 @@ def build_project(i, p):
       <p class="p-lead">{escape(p["lead"])}</p>
       {f'<div class="btns">{links}</div>' if links else ''}
     </header>
-    {media_block(p)}
+    {'' if p["size"] == "mini" else media_block(p)}
     {f'<div class="stats">{stats}</div>' if stats else ''}
     <div class="prose">
 {body}
@@ -624,6 +850,6 @@ def build_project(i, p):
 if __name__ == "__main__":
     (ROOT / "projects").mkdir(exist_ok=True)
     build_index()
-    for i, p in enumerate(PROJECTS):
+    for i, p in enumerate(PROJECTS + MINI_PROJECTS):
         build_project(i, p)
-    print(f"Built index.html + {len(PROJECTS)} project pages")
+    print(f"Built index.html + {len(PROJECTS) + len(MINI_PROJECTS)} project pages")
