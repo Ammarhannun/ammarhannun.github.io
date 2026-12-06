@@ -658,8 +658,13 @@ def thumb_src(p):
 def stack_card(i, p):
     src = thumb_src(p)
     if isinstance(p.get("video"), str):
-        media = (f'<img src="{src}" alt="" decoding="async">'
-                 f'<video class="card-video" data-src="{p["video"]}" muted loop playsinline preload="none" aria-hidden="true"></video>')
+        # short, faster 720p "card cut" made for the homepage loop, if one exists
+        cut = f'assets/videos/cards/{p["slug"]}.mp4'
+        has_cut = (ROOT / cut).exists()
+        vsrc = cut if has_cut else p["video"]
+        poster = f'assets/videos/cards/{p["slug"]}-poster.jpg' if has_cut else src
+        media = (f'<img src="{poster}" alt="" decoding="async">'
+                 f'<video class="card-video" data-src="{vsrc}" muted loop playsinline preload="none" aria-hidden="true"></video>')
     else:
         media = f'<img src="{src}" alt="" decoding="async">' if src else '<span class="soon">Demo coming soon</span>'
     return f"""      <div class="stack-item" style="--i:{i}">
