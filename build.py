@@ -553,6 +553,22 @@ ICON_MUSIC = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="
 ICON_TALK = '<svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24l-10 9v-9H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z"/><path d="M48 24h8a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v7l-9-7H36"/></svg>'
 
 
+def split_word(word, offset, dot=False):
+    chars = "".join(f'<span class="ch" style="--c:{offset + k}">{ch}</span>' for k, ch in enumerate(word))
+    if dot:
+        chars += f'<span class="ch accent-dot" style="--c:{offset + len(word)}">.</span>'
+    return f'<span class="line" aria-hidden="true">{chars}</span>'
+
+
+MARQUEE = ["Python", "PyTorch", "LLM agents", "Tool calling", "RAG", "Computer vision", "FastAPI",
+           "React", "TypeScript", "PostgreSQL", "scikit-learn", "Docker", "Evaluation harnesses"]
+
+
+def marquee():
+    items = "".join(f"<span>{m}</span><i>✦</i>" for m in MARQUEE)
+    return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{items}{items}</div></div>'
+
+
 def head(title, description, prefix=""):
     return f"""<!doctype html>
 <html lang="en">
@@ -573,6 +589,9 @@ def head(title, description, prefix=""):
   <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>View</span></div>
 <div class="progress" aria-hidden="true"></div>
 """
 
@@ -706,10 +725,10 @@ def build_index():
     html += nav()
     html += f"""<main>
 <section class="hero">
-  {DOODLE}
+  <canvas class="field" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="hero-kicker"><span class="dot"></span>{SITE["kicker"]}</p>
-    <h1><span class="line"><span>Ammar</span></span><span class="line"><span>Hannun<span class="accent-dot">.</span></span></span></h1>
+    <h1 aria-label="Ammar Hannun">{split_word("Ammar", 0)}{split_word("Hannun", 5, dot=True)}</h1>
     <div class="hero-sub">
       <p>{escape(SITE["intro"])}</p>
       <div class="btns">
@@ -725,9 +744,11 @@ def build_index():
   <div class="sticky"><div class="wrap"><p>{SITE["statement"]}</p></div></div>
 </section>
 
+{marquee()}
+
 <section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head r"><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS) + len(MINI_PROJECTS)} projects<br>click any for the full story</div></div>
+    <div class="sec-head r"><span class="sec-num">01</span><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS) + len(MINI_PROJECTS)} projects<br>click any for the full story</div></div>
     <div class="stack">
 {stack}
     </div>
@@ -740,7 +761,7 @@ def build_index():
 
 <section class="sec" id="experience">
   <div class="wrap">
-    <div class="sec-head r"><h2>Experience</h2><div class="meta">where I've worked</div></div>
+    <div class="sec-head r"><span class="sec-num">02</span><h2>Experience</h2><div class="meta">where I've worked</div></div>
     <div class="tl"><div class="tl-fill"></div>
 {tl}
     </div>
@@ -749,7 +770,7 @@ def build_index():
 
 <section class="sec" id="about">
   <div class="wrap">
-    <div class="sec-head r"><h2>About <em>me</em></h2><div class="meta">the person behind the code</div></div>
+    <div class="sec-head r"><span class="sec-num">03</span><h2>About <em>me</em></h2><div class="meta">the person behind the code</div></div>
     <p class="about-big r">{ABOUT["big"]}</p>
     <div class="about-cols r">
 {cols}
