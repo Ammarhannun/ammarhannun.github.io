@@ -10,6 +10,12 @@ import hashlib
 
 ROOT = Path(__file__).parent
 # Cache-busting: changes whenever styles.css or site.js change, so browsers never mix old CSS with new HTML.
+def vq(rel):
+    """Add a content-hash query to a media file path so browsers never show a stale cached copy."""
+    f = ROOT / rel
+    return f"{rel}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" if f.exists() else rel
+
+
 ASSET_V = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
 
 SITE = {
@@ -663,8 +669,8 @@ def stack_card(i, p):
         has_cut = (ROOT / cut).exists()
         vsrc = cut if has_cut else p["video"]
         poster = f'assets/videos/cards/{p["slug"]}-poster.jpg' if has_cut else src
-        media = (f'<img src="{poster}" alt="" decoding="async">'
-                 f'<video class="card-video" data-src="{vsrc}" muted loop playsinline preload="none" aria-hidden="true"></video>')
+        media = (f'<img src="{vq(poster)}" alt="" decoding="async">'
+                 f'<video class="card-video" data-src="{vq(vsrc)}" muted loop playsinline preload="none" aria-hidden="true"></video>')
     else:
         media = f'<img src="{src}" alt="" decoding="async">' if src else '<span class="soon">Demo coming soon</span>'
     return f"""      <div class="stack-item" style="--i:{i}">
@@ -810,8 +816,8 @@ def media_block(p):
         return (f'<div class="media r"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" title="{escape(p["title"])} demo video" '
                 f'loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
-        poster = f' poster="../{p["poster"]}"' if p.get("poster") else ""
-        vid = (f'<div class="media r"><video src="../{p["video"]}"{poster} controls playsinline preload="metadata" '
+        poster = f' poster="../{vq(p["poster"])}"' if p.get("poster") else ""
+        vid = (f'<div class="media r"><video src="../{vq(p["video"])}"{poster} controls playsinline preload="metadata" '
                f'aria-label="{escape(p["title"])} demo video"></video></div>')
         if p.get("gallery"):
             figs = "\n".join(f'      <figure class="shot r"><img src="../{s}" alt="{escape(c)}" loading="lazy"><figcaption>{escape(c)}</figcaption></figure>'
