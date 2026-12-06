@@ -676,7 +676,7 @@ def stack_card(i, p):
     return f"""      <div class="stack-item" style="--i:{i}">
         <a class="pcard" href="projects/{p['slug']}.html">
           <div class="pcard-text">
-            <div class="pcard-top"><span>{i + 1:02d} / {p["date"]}</span>{badge(p)}</div>
+            <div class="pcard-top"><span>{p["date"]}</span>{badge(p)}</div>
             <h3>{escape(p["title"].split(":")[0])}</h3>
             <p>{escape(p["card"])}</p>
             <span class="tech">{escape(p["card_tech"])}</span>
@@ -759,7 +759,7 @@ def build_index():
 
 <section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head r"><span class="sec-num">01</span><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS) + len(MINI_PROJECTS)} projects<br>click any for the full story</div></div>
+    <div class="sec-head r"><h2>Selected <em>work</em></h2><div class="meta">{len(PROJECTS) + len(MINI_PROJECTS)} projects<br>click any for the full story</div></div>
     <div class="stack">
 {stack}
     </div>
@@ -772,7 +772,7 @@ def build_index():
 
 <section class="sec" id="experience">
   <div class="wrap">
-    <div class="sec-head r"><span class="sec-num">02</span><h2>Experience</h2><div class="meta">where I've worked</div></div>
+    <div class="sec-head r"><h2>Experience</h2><div class="meta">where I've worked</div></div>
     <div class="tl"><div class="tl-fill"></div>
 {tl}
     </div>
@@ -781,7 +781,7 @@ def build_index():
 
 <section class="sec" id="about">
   <div class="wrap">
-    <div class="sec-head r"><span class="sec-num">03</span><h2>About <em>me</em></h2><div class="meta">the person behind the code</div></div>
+    <div class="sec-head r"><h2>About <em>me</em></h2><div class="meta">the person behind the code</div></div>
     <p class="about-big r">{ABOUT["big"]}</p>
     <div class="about-cols r">
 {cols}
