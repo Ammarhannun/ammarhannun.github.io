@@ -269,35 +269,65 @@ PROJECTS = [
 """,
         "tech": ["Python", "scikit-learn", "XGBoost", "xRFM", "pandas", "matplotlib"],
     },
+    {
+        "slug": "inaturalist",
+        "size": "big",
+        "title": "iNaturalist: 500-Species Image Classifier",
+        "card": "Telling 500 species apart from a single photo",
+        "card_tech": "OpenCV · scikit-image · scikit-learn · PyTorch",
+        "status": None,
+        "date": "Jun – Aug 2026",
+        "lead": ("Telling 500 plant, animal and fungus species apart from one photo, with only 40 training "
+                 "photos per species. I built the data pipeline, a full classical computer vision system, "
+                 "and the evaluation that every model was scored through."),
+        "links": [],
+        "video": "assets/videos/inaturalist.mp4",
+        "poster": "assets/videos/inaturalist-poster.jpg",
+        "stats": [("500", "species, 40 training photos each"),
+                  ("83.4%", "top-1 for the best model on 5,000 unseen photos"),
+                  ("94.4%", "top-5 accuracy")],
+        "body": """
+<h2>The problem</h2>
+<p>Fine-grained classification is hard because some species are near twins, while photos of the same species change a lot with pose, lighting and background. The data was a 500-species slice of iNaturalist 2021: 20,000 training photos, 5,000 for validation and 5,000 held back for the final test.</p>
+<div class="figures">
+  <figure><img src="../assets/projects/inaturalist/lookalike.jpg" alt="Two gull species side by side that look almost identical" loading="lazy"><figcaption>Two different gull species, both in the dataset</figcaption></figure>
+</div>
+
+<h2>The data pipeline</h2>
+<p>I wrote the code that pulls a seeded 500-species subset out of the full iNaturalist archives, resizes it, and writes one shared manifest of exactly which photo belongs to which split. Every model reads that same manifest, and every notebook asserts that train, validation and test never overlap, so no result is inflated by leakage.</p>
+
+<h2>A classical computer vision system</h2>
+<p>Before any deep learning, I built a complete hand-crafted pipeline. Each photo becomes four descriptors: an HSV colour histogram, LBP texture, HOG shape, and a 300-word bag of visual words over dense SIFT (with RootSIFT normalisation). Each descriptor then goes to a linear SVM or a Random Forest.</p>
+<div class="figures">
+  <figure><img src="../assets/projects/inaturalist/descriptors.jpg" alt="A photo of a striped beetle next to its colour histogram, LBP texture map, HOG gradients and SIFT keypoints" loading="lazy"><figcaption>The four descriptors computed on one photo</figcaption></figure>
+</div>
+<p>I picked the descriptor and classifier using the validation set only. Colour with a Random Forest won and scored 9.6% top-1 and 23.1% top-5 on the test set. That is around 48 times better than random guessing, but it also shows clearly where hand-crafted features run out of road.</p>
+<div class="figures">
+  <figure><img src="../assets/projects/inaturalist/ablation.jpg" alt="Bar chart of validation accuracy for four descriptors with two classifiers each" loading="lazy"><figcaption>Every descriptor and classifier pairing, on validation</figcaption></figure>
+</div>
+
+<h2>One fair evaluation for every model</h2>
+<p>I wrote the final evaluation: the only code that opens the test set, run once. It scores every method the same way (top-1, top-5, balanced accuracy, macro precision, recall and F1), draws the confusion matrices, finds which species get mixed up and whether they are related, shows real success and failure photos, and plots accuracy against compute.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>Test top-1</th><th>Train time</th></tr></thead>
+  <tbody>
+    <tr><td>Classical: colour and Random Forest</td><td>9.6%</td><td>under a minute</td></tr>
+    <tr><td>CNN trained from scratch</td><td>59.2%</td><td>4.6 h</td></tr>
+    <tr><td>EfficientNet-B0, ImageNet pretrained</td><td>74.3%</td><td>0.9 h</td></tr>
+    <tr><td>ConvNeXt-Tiny, ImageNet pretrained</td><td>80.5%</td><td>1.6 h</td></tr>
+    <tr><td>ConvNeXt-Small, ImageNet pretrained</td><td>83.4%</td><td>2.5 h</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What I learned</h2>
+<p>A fair comparison is mostly engineering: one split, one manifest, one test run. Building the classical system end to end showed me exactly what deep features buy you on fine-grained data, and why pretrained models dominate when each class only has a few dozen photos.</p>
+""",
+        "tech": ["Python", "OpenCV", "scikit-image", "scikit-learn", "NumPy", "pandas", "PyTorch"],
+    },
 ]
 
 # Smaller projects: each gets a small box on the homepage and its own page (no video).
 MINI_PROJECTS = [
-    {
-        "slug": "inaturalist", "size": "mini", "icon": "leaf", "status": None,
-        "title": "iNaturalist Species Classifier",
-        "card": "Telling 500+ species apart from photos",
-        "card_tech": "PyTorch · OpenCV · scikit-learn",
-        "date": "2026",
-        "lead": ("Fine-grained image classification on the iNaturalist 2021 dataset: telling apart hundreds of "
-                 "species that often look almost identical."),
-        "links": [], "stats": [("500+", "species"), ("2", "complete approaches compared")],
-        "body": """
-<h2>The challenge</h2>
-<p>Fine-grained classification is hard because the differences between classes are tiny (two beetles, two birds) while photos of the same species vary a lot in lighting, angle and background. Each species had only a few dozen training images.</p>
-
-<h2>Two approaches, side by side</h2>
-<ul>
-  <li><strong>Traditional computer vision:</strong> hand-crafted features (SIFT keypoints grouped into a bag of visual words) fed to a classical classifier such as an SVM.</li>
-  <li><strong>Deep learning:</strong> convolutional networks trained from scratch, and the same networks fine-tuned from ImageNet weights.</li>
-</ul>
-<p>Comparing them shows how much pre-trained features matter when you have very little data per class.</p>
-
-<h2>What I learned</h2>
-<p>How to set up a fair comparison (same splits, same test set), why transfer learning dominates on small fine-grained datasets, and how to dig into a confusion matrix to see which species get mixed up and why.</p>
-""",
-        "tech": ["Python", "PyTorch", "torchvision", "OpenCV", "scikit-learn"],
-    },
     {
         "slug": "aura", "size": "mini", "icon": "trophy", "status": None,
         "title": "AURA",
