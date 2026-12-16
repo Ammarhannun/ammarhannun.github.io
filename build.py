@@ -739,10 +739,19 @@ MINI_ICONS = {
 }
 
 
+def mini_art(p, icon):
+    light = ROOT / "assets/projects/minis" / f'{p["slug"]}-light.jpg'
+    if not light.exists():
+        return f'<span class="mini-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span>'
+    l, d = vq(f'assets/projects/minis/{p["slug"]}-light.jpg'), vq(f'assets/projects/minis/{p["slug"]}-dark.jpg')
+    return (f'<span class="mini-art"><img class="art-light" src="{l}" alt="" loading="lazy" decoding="async">'
+            f'<img class="art-dark" src="{d}" alt="" loading="lazy" decoding="async"></span>')
+
+
 def mini_card(i, p):
     icon = MINI_ICONS.get(p.get("icon"), MINI_ICONS["leaf"])
     return f"""      <a class="mini r" style="--d:{(i % 3) * 0.08:.2f}s" href="projects/{p['slug']}.html">
-        <span class="mini-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span>
+        {mini_art(p, icon)}
         <span class="mini-title">{escape(p["title"])}</span>
         <span class="mini-desc">{escape(p["card"])}</span>
         <span class="mini-foot"><span>{escape(p["card_tech"])}</span><span class="mini-go">{ARROW_SVG}</span></span>
