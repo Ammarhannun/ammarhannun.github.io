@@ -24,7 +24,7 @@ SITE = {
               "from the model to the deployed product, and make their outputs dependable "
               "through validation and testing."),
     "meta": "<strong>AI &amp; Growth Intern at InsightWise</strong> · Sydney · Open to AI/ML roles",
-    "kicker": "AI &amp; Growth Intern at InsightWise · Sydney · Open to AI/ML roles",
+    "kicker": "AI engineer · Sydney · Open to AI/ML roles",
     "statement": ("I build AI apps end to end, from the model to the product people actually use, "
                   "and I make them <em>dependable</em> with validation and testing. "
                   "Most of my projects start with a small <em>frustration</em> and end with something that fixes it."),
@@ -616,6 +616,11 @@ def head(title, description, prefix=""):
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ammarhannun.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ammarhannun.github.io/assets/og-image.jpg">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{FAVICON}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
