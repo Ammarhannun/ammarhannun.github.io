@@ -280,7 +280,7 @@ PROJECTS = [
         "lead": ("Telling 500 plant, animal and fungus species apart from one photo, with only 40 training "
                  "photos per species. I built the data pipeline, a full classical computer vision system, "
                  "and the evaluation that every model was scored through."),
-        "links": [],
+        "links": [("GitHub", "https://github.com/Ammarhannun/iNaturalist-Species-Classifier", True)],
         "video": "assets/videos/inaturalist.mp4",
         "poster": "assets/videos/inaturalist-poster.jpg",
         "stats": [("500", "species, 40 training photos each"),
