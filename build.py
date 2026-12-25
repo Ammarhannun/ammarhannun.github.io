@@ -20,11 +20,11 @@ ASSET_V = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "site.js").re
 
 SITE = {
     "name": "Ammar Hannun",
-    "intro": ("AI engineer and UNSW Computer Science student. I build complete AI apps, "
+    "intro": ("AI and software engineer with a UNSW Computer Science (AI) background. I build complete AI apps, "
               "from the model to the deployed product, and make their outputs dependable "
               "through validation and testing."),
-    "meta": "<strong>AI &amp; Growth Intern at InsightWise</strong> · Sydney · Open to AI/ML roles",
-    "kicker": "AI engineer · Sydney · Open to AI/ML roles",
+    "meta": "<strong>UNSW Computer Science · AI specialisation</strong> · Sydney · Open to AI and software engineering roles",
+    "kicker": "AI & software engineer · Sydney · Open to graduate roles",
     "statement": ("I build AI apps end to end, from the model to the product people actually use, "
                   "and I make them <em>dependable</em> with validation and testing. "
                   "Most of my projects start with a small <em>frustration</em> and end with something that fixes it."),
@@ -51,9 +51,9 @@ PROJECTS = [
                   ("GitHub", "https://github.com/Ammarhannun/Finio", False)],
         "video": "assets/videos/finio.mp4",
         "poster": "assets/videos/finio-poster.jpg",
-        "stats": [("86.7%", "accuracy on held-out merchants"),
-                  ("100%", "retrieval hit rate"),
-                  ("145", "offline regression checks")],
+        "stats": [("86.7%", "accuracy on 15 held-out merchants"),
+                  ("100%", "hit rate@2 on 15 retrieval probes"),
+                  ("145", "regression cases; availability-dependent skips")],
         "body": """
 <h2>What it does</h2>
 <ul>
@@ -82,12 +82,12 @@ PROJECTS = [
 <ul>
   <li><strong>65% of spending landed in "Other".</strong> The model wasn't the problem, the data was. Cleaning merchant names and adding a rules layer first took it to <strong>0%</strong>.</li>
   <li><strong>DBSCAN flagged 71 "bills".</strong> A simple statistical check (repeats regularly, similar amount) brought it down to the <strong>6 real ones</strong>.</li>
-  <li><strong>The coach sometimes made up numbers.</strong> Moving to tool-calling, so it computes on real transactions, fixed that.</li>
+  <li><strong>The coach sometimes made up numbers.</strong> Moving calculations into typed tools reduced that risk and made the figures testable.</li>
 </ul>
 <p class="callout">A simple model with clean data and good tests beats a fancy model on messy data.</p>
 
 <h2>Built to be reliable</h2>
-<p>Per-user database access rules and atomic writes, so one person can never see another's data and a failed upload never leaves half a statement behind. The coach's tool arguments are validated and its tool rounds are bounded. A 145-check offline regression suite and an AI evaluation harness (categoriser accuracy, retrieval hit-rate, and an LLM judge for the coach, including prompt-injection probes) run in GitHub Actions, so a change that makes the AI worse fails instead of shipping.</p>
+<p>Per-user database access rules and atomic writes, to enforce account isolation and commit each statement as a single database transaction. The coach's tool arguments are validated and its tool rounds are bounded. A 145-case regression suite with availability-dependent skips and an AI evaluation harness (categoriser accuracy, retrieval hit-rate, and an LLM judge for the coach, including prompt-injection probes) run in GitHub Actions, so a change that makes the AI worse fails instead of shipping.</p>
 """,
         "tech": ["Python", "FastAPI", "scikit-learn", "pandas", "OpenAI", "Tool calling", "RAG",
                  "PostgreSQL", "Supabase", "Docker", "GitHub Actions"],
@@ -99,11 +99,11 @@ PROJECTS = [
         "card": "Offline-first app for recording community programs, built for a real client",
         "card_tech": "FastAPI · React · PostgreSQL",
         "status": "client",
-        "date": "Oct 2026 – now",
+        "date": "2026 · Completed",
         "role": "Scrum Master",
         "lead": ("A mobile app that lets staff at a community organisation in regional NSW record "
-                 "each program session, even with no internet connection."),
-        "links": [("GitHub", "https://github.com/Ammarhannun/Galuma-li-Community-Hub", True)],
+                 "each program session, even with no internet connection. Built for planned use by Galuma-li Community Hub staff as part of a four-person team."),
+        "links": [("GitHub", "https://github.com/Ammarhannun/galuma-li", True)],
         "video": "assets/videos/galumali.mp4",
         "poster": "assets/videos/galumali-poster.jpg",
         "gallery": [("assets/projects/galumali/home.jpg", "Home: pick what you ran today, most-used programs first"),
@@ -121,7 +121,7 @@ PROJECTS = [
 <ul>
   <li><strong>Login and permissions:</strong> JWT sign-in, bcrypt password hashing, and server-side access checks so staff and admins only see and change what they should.</li>
   <li><strong>Offline mode:</strong> records are saved to the phone (IndexedDB), the app shell is cached by a service worker, and everything syncs automatically when the connection comes back, with a clear status so staff know what's still pending.</li>
-  <li><strong>No duplicates:</strong> each record gets its ID on the phone, so if the network drops halfway through sending, retrying can never create a second copy.</li>
+  <li><strong>No duplicates:</strong> each record gets its ID on the phone, so if the network drops halfway through sending, the server can recognise retries and avoid inserting the same record twice.</li>
 </ul>
 
 <h2>Running the team</h2>
@@ -144,18 +144,18 @@ PROJECTS = [
         "card": "Ask questions about a spreadsheet in plain English, privately on your own computer",
         "card_tech": "React · Python · local LLM",
         "status": None,
-        "date": "Sep 2026 – now",
+        "date": "2026 · Completed",
         "lead": ("Ask a question about a CSV in plain English and get a checked, reproducible answer, "
                  "with the AI running entirely on your own computer."),
         "links": [("GitHub", "https://github.com/Ammarhannun/SheetChat", True)],
         "video": "assets/videos/sheetchat.mp4",
         "poster": "assets/videos/sheetchat-poster.jpg",
-        "stats": [("0", "wrong plans from the local AI on 16 test questions"),
-                  ("~4.1 s", "median reply, running on a laptop"),
-                  ("0", "rows of your data sent to the cloud")],
+        "stats": [("Local", "Qwen 2.5 3B through Ollama"),
+                  ("Review", "confirm the calculation plan before execution"),
+                  ("Replay", "saved calculations with source details")],
         "body": """
 <h2>The problem</h2>
-<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up. And for many teams cloud AI isn't even an option: 27% of organisations have banned generative AI at some point over privacy risks (Cisco, 2024).</p>
+<p>Most people can't write spreadsheet formulas or prompt an AI well, and they don't want their data sent to someone else's server. Chatbots that do the maths themselves also have a habit of making numbers up.</p>
 
 <h2>How it works</h2>
 <ol>
@@ -165,16 +165,16 @@ PROJECTS = [
   <li>You review it and confirm.</li>
   <li>Fixed pandas code runs the calculation, and the run is saved so it can be replayed.</li>
 </ol>
-<p class="callout">The AI never touches the numbers directly, so it can't make them up.</p>
+<p class="callout">The model proposes a plan; validated pandas operations calculate the result. Reviewing the plan still matters because a valid operation can answer the wrong question.</p>
 
 <h2>My part</h2>
 <p>I worked on the React interface (Simple and Advanced modes, follow-up questions, saved runs, charts and downloadable results, all designed for people who are new to data) and helped build the LLM planner and the validation that checks every plan before it runs.</p>
 
 <h2>Private by design</h2>
-<p>It runs a small local model (Qwen 2.5 3B through Ollama), so your data never leaves your computer.</p>
+<p>In the local configuration shown here, Qwen 2.5 3B runs through Ollama and calculations run on your computer. Local storage is not encrypted; use appropriate device access controls.</p>
 
-<h2>Does it work?</h2>
-<p>We tested it on 16 questions written in advance (8 direct, 8 follow-ups) against a rules-based baseline. The rules got 10 right and <strong>6 wrong</strong>. The local AI got 9 right, asked for clarification on the rest, and made <strong>zero wrong plans</strong>. For a tool people trust with their numbers, "I'm not sure" beats a confident wrong answer.</p>
+<h2>How it is checked</h2>
+<p>The public repository includes offline tests for plan validation, execution and saved results, plus a deterministic evaluation smoke suite. These checks verify the software pipeline; they do not establish the local model's general accuracy. The evaluation documentation distinguishes development cases from reference cases that have not been run against a model.</p>
 
 <h2>What I learned</h2>
 <p>How to make LLM output dependable by giving the model a narrow job and checking its work, and how much interface design matters for people who have never used a data tool.</p>
@@ -198,11 +198,11 @@ PROJECTS = [
         "gallery": [("assets/projects/breast-cancer/malignant.jpg", "A malignant scan: flagged at 100%, with the lesion outlined in red"),
                     ("assets/projects/breast-cancer/benign.jpg", "A benign scan: 86% benign, with the whole mass outlined")],
         "stats": [("84.6%", "test accuracy"),
-                  ("81%", "of cancers caught (malignant recall)"),
+                  ("81%", "malignant recall on held-out test images"),
                   ("0.67", "IoU on tumour outlines")],
         "body": """
 <h2>What it does</h2>
-<p>Two models work together: one sorts the scan into benign, malignant or normal, and the other draws the tumour's outline so you can see what the prediction is based on.</p>
+<p>Two models run separately: a classifier predicts benign, malignant or normal, and a segmenter predicts a lesion mask. The mask is not an explanation of the classifier's decision. Results are from a held-out research dataset, not clinical validation.</p>
 
 <h2>How</h2>
 <ul>
@@ -510,10 +510,10 @@ MORE = [
 
 EXPERIENCE = [
     ("AI &amp; Growth Intern · InsightWise",
-     "Product and workflow decisions for an AI-powered request-for-proposal (RFP) platform, including the design of a reference master proposal feature.",
-     "Sep 2026 – now"),
+     "Built a code-push-triggered AI agent that identifies new features, updates a structured feature catalogue and generates demonstration videos and directory descriptions. Contributed to designing a proposal-generation pipeline using a reference master proposal.",
+     "Sep – Nov 2026"),
     ("AI Automation Intern · EDGO",
-     "Power Automate workflows across SharePoint, Outlook and Excel, a Power Apps sign-up platform, and document extraction with AI Builder. Amman, Jordan.",
+     "Connected AI Builder invoice extraction to Power Automate and SharePoint Lists, creating a structured record for each invoice. Built approval and notification workflows and a Power Apps employee-registration application. Amman, Jordan.",
      "Jan – Feb 2026"),
     ("Peer Mentor · UNSW College",
      "Helped new students settle into university with study strategies and support.",
@@ -524,7 +524,7 @@ EXPERIENCE = [
 ]
 
 EDUCATION = [
-    ("UNSW Sydney", "Bachelor of Computer Science, AI specialisation · WAM 78", "2025 – Mar 2027"),
+    ("UNSW Sydney", "Bachelor of Computer Science, AI specialisation · WAM 79", "Coursework completed Nov 2026 · Graduating Mar 2027"),
     ("UNSW College", "Diploma in Computer Science", "2024"),
 ]
 
@@ -537,7 +537,7 @@ ACHIEVEMENTS = [
 ]
 
 ABOUT = {
-    "big": ("I'm Ammar, a Computer Science student at UNSW specialising in AI, based in Sydney. "
+    "big": ("I'm Ammar, based in Sydney. I've completed my UNSW Computer Science coursework, specialising in AI, and graduate in March 2027. "
             "I like building things people <em>actually use</em>, and making them look and feel good while I'm at it."),
     "paras": [
         "Most of my projects start with a small frustration. A bank statement I couldn't make sense of became Finio. "
@@ -861,7 +861,7 @@ def media_block(p):
                 f'loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>')
     if isinstance(p.get("video"), str):
         poster = f' poster="../{vq(p["poster"])}"' if p.get("poster") else ""
-        vid = (f'<div class="media r"><video src="../{vq(p["video"])}"{poster} controls playsinline preload="metadata" '
+        vid = (f'<div class="media r" id="demo"><video src="../{vq(p["video"])}"{poster} controls playsinline preload="metadata" '
                f'aria-label="{escape(p["title"])} demo video"></video></div>')
         if p.get("gallery"):
             figs = "\n".join(f'      <figure class="shot r"><img src="../{s}" alt="{escape(c)}" loading="lazy"><figcaption>{escape(c)}</figcaption></figure>'
